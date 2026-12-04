@@ -309,3 +309,16 @@ main > .sec:first-child .btn-wrap .btn { min-width: 17rem; }
   main > .sec:first-child .fb:has(> .btn-wrap) + .fb:has(> .btn-wrap) > .btn-wrap { justify-content: flex-start; padding-left: 10px; }
 }
 @media (max-width: 767px) { main > .sec:first-child .btn-wrap { padding-top: 12px; } }
+
+/* ---- The opening Sludge scene, drawn in layers so the word is real text ----
+   Everything is placed in the original photo's pixels (2500 x 1406) times --u, which is the same scale the photo had
+   when it filled the section, so the scene looks as it did and crops the same way on narrow screens. */
+.sec-bg:has(> .scene) { container-type: size; }
+.scene { position: absolute; inset: 0; overflow: hidden;
+  --u: max(100vw / 2500, 100vh / 1406); --u: max(100cqw / 2500, 100cqh / 1406);
+  background: linear-gradient(to bottom, #e8e8e8 calc(50% + var(--u) * 349), #ececec calc(50% + var(--u) * 349), #ececec calc(50% + var(--u) * 560), #e8e8e8 calc(50% + var(--u) * 703)); }
+.scene-word { position: absolute; left: 50%; top: 50%; white-space: nowrap; color: #fff;
+  font: 400 calc(var(--u) * 486) / 1 Poppins, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em;
+  transform: translate(-50%, -50%) translate(calc(var(--u) * 16), calc(var(--u) * -397)); }
+.sec-bg .scene-fig { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 812); height: auto; max-width: none; object-fit: contain;
+  transform: translate(-50%, -50%) translate(calc(var(--u) * -2), calc(var(--u) * 61.5)); }
