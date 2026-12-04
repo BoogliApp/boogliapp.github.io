@@ -293,3 +293,19 @@ figcaption p { margin: 0; }
 .news-form .form-note { flex-basis: 100%; margin: 0; font-size: var(--small); min-height: 1.4em; }
 
 .sec { overflow-x: clip; }
+
+/* ---- Grid pass ---- */
+/* Plain text pages (Privacy, Shipping & Returns): the side margin was being cancelled, so words ran edge to edge. */
+.sec.k-classic > .wrap { padding-left: var(--pad); padding-right: var(--pad); }
+.sec.k-classic .classic .txt { max-width: 78ch; }
+@media (max-width: 767px) {
+  /* A single workshop post: its text sat hard against the screen edge. */
+  .wrap > .post { width: auto; margin-left: var(--pad); margin-right: var(--pad); }
+}
+/* The two buttons in the opening Sludge section: one size, and sitting together as a centred pair. */
+main > .sec:first-child .btn-wrap .btn { min-width: 17rem; }
+@media (min-width: 768px) {
+  main > .sec:first-child .fb:has(> .btn-wrap):has(+ .fb > .btn-wrap) > .btn-wrap { justify-content: flex-end; padding-right: 10px; }
+  main > .sec:first-child .fb:has(> .btn-wrap) + .fb:has(> .btn-wrap) > .btn-wrap { justify-content: flex-start; padding-left: 10px; }
+}
+@media (max-width: 767px) { main > .sec:first-child .btn-wrap { padding-top: 12px; } }
