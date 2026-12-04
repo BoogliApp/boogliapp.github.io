@@ -88,4 +88,19 @@
     window.addEventListener('resize', update);
     update();
   });
+  // Sludge scene parallax: tells the scene how far its section has scrolled, so its layers can move at different speeds.
+  (function () {
+    var scene = document.querySelector('.scene');
+    if (!scene || !window.requestAnimationFrame || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var sec = scene.closest('.sec'), queued = false;
+    function update() {
+      queued = false;
+      var r = sec.getBoundingClientRect();
+      scene.style.setProperty('--sy', Math.min(Math.max(-r.top, 0), r.height).toFixed(1) + 'px');
+    }
+    function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    update();
+  })();
 })();

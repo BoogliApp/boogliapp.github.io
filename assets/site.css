@@ -319,6 +319,9 @@ main > .sec:first-child .btn-wrap .btn { min-width: 17rem; }
   --u: max(100vw / 2560, 100vh / 1440); --u: max(100cqw / 2560, 100cqh / 1440); }
 .scene-word { position: absolute; left: 50%; top: 50%; white-space: nowrap; color: #fff;
   font: 400 calc(var(--u) * 498) / 1 Poppins, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em;
-  transform: translate(-50%, -50%) translate(calc(var(--u) * 16), calc(var(--u) * -407)); }
+  transform: translate(-50%, -50%) translate(calc(var(--u) * 16), calc(var(--u) * -407)) translateY(calc(var(--sy, 0px) * .46)); will-change: transform; }
 .sec-bg .scene-fig { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 778); height: auto; max-width: none; object-fit: contain;
-  transform: translate(-50%, -50%) translate(calc(var(--u) * 15), calc(var(--u) * 59)); }
+  transform: translate(-50%, -50%) translate(calc(var(--u) * 15), calc(var(--u) * 59)) translateY(calc(var(--sy, 0px) * .12)); will-change: transform; }
+/* Parallax: --sy is how far the section has scrolled (set by site.js). The word trails well behind the page, the photo
+   and the monster move together only a little, so the word reads as a separate layer further back. */
+.sec-bg .scene-bg { transform: translateY(calc(var(--sy, 0px) * .12)); will-change: transform; }
