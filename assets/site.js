@@ -88,19 +88,38 @@
     window.addEventListener('resize', update);
     update();
   });
-  // Sludge scene parallax: tells the scene how far its section has scrolled, so its layers can move at different speeds.
+  // Scene parallax: tells each scene how far its section has scrolled, so its layers can move at different speeds.
   (function () {
-    var scene = document.querySelector('.scene');
-    if (!scene || !window.requestAnimationFrame || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var sec = scene.closest('.sec'), queued = false;
+    var scenes = document.querySelectorAll('.scene');
+    if (!scenes.length || !window.requestAnimationFrame || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var sec = scenes[0].closest('.heroes') || scenes[0].closest('.sec'), queued = false;
     function update() {
       queued = false;
-      var r = sec.getBoundingClientRect();
-      scene.style.setProperty('--sy', Math.min(Math.max(-r.top, 0), r.height).toFixed(1) + 'px');
+      var r = sec.getBoundingClientRect(), y = Math.min(Math.max(-r.top, 0), r.height).toFixed(1) + 'px';
+      scenes.forEach(function (s) { s.style.setProperty('--sy', y); });
     }
     function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', ask, { passive: true });
     window.addEventListener('resize', ask);
     update();
   })();
+
+  // The opening carousel: arrows and dots move the strip; the dots follow swipes.
+  document.querySelectorAll('.heroes').forEach(function (box) {
+    var track = box.querySelector('.heroes-track'), prev = box.querySelector('.car-prev'), next = box.querySelector('.car-next');
+    var dots = box.querySelectorAll('.heroes-dots button'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function at() { return Math.round(track.scrollLeft / (track.clientWidth || 1)); }
+    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' }); }
+    function update() {
+      var i = at();
+      prev.disabled = i <= 0; next.disabled = i >= dots.length - 1;
+      dots.forEach(function (d, n) { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    prev.addEventListener('click', function () { go(at() - 1); });
+    next.addEventListener('click', function () { go(at() + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 })();

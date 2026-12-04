@@ -106,7 +106,7 @@ p { margin: 1rem 0; }
 }
 @media (max-width: 767px) { .hide-m { display: none; } }
 .sec.bg-inset { padding: var(--pad); }
-main > .sec:first-child { padding-top: var(--hh); }
+main > .sec:first-child, .heroes .sec { padding-top: var(--hh); }
 @media (min-width: 768px) {
   .sec.bg-inset .fe { --cw: min(var(--max), calc(100vw - var(--pad) * 4)); }
 }
@@ -303,12 +303,12 @@ figcaption p { margin: 0; }
   .wrap > .post { width: auto; margin-left: var(--pad); margin-right: var(--pad); }
 }
 /* The two buttons in the opening Sludge section: one size, and sitting together as a centred pair. */
-main > .sec:first-child .btn-wrap .btn { min-width: 17rem; }
+.heroes .sec .btn-wrap .btn { min-width: 17rem; }
 @media (min-width: 768px) {
-  main > .sec:first-child .fb:has(> .btn-wrap):has(+ .fb > .btn-wrap) > .btn-wrap { justify-content: flex-end; padding-right: 10px; }
-  main > .sec:first-child .fb:has(> .btn-wrap) + .fb:has(> .btn-wrap) > .btn-wrap { justify-content: flex-start; padding-left: 10px; }
+  .heroes .sec .fb:has(> .btn-wrap):has(+ .fb > .btn-wrap) > .btn-wrap { justify-content: flex-end; padding-right: 10px; }
+  .heroes .sec .fb:has(> .btn-wrap) + .fb:has(> .btn-wrap) > .btn-wrap { justify-content: flex-start; padding-left: 10px; }
 }
-@media (max-width: 767px) { main > .sec:first-child .btn-wrap { padding-top: 12px; } }
+@media (max-width: 767px) { .heroes .sec .btn-wrap { padding-top: 12px; } }
 
 /* ---- The opening Sludge scene, in layers so the word is real text ----
    The photo (without the word) fills the section; the word sits on it; the monster, cut from the same photo, sits on top.
@@ -325,3 +325,32 @@ main > .sec:first-child .btn-wrap .btn { min-width: 17rem; }
 /* Parallax: --sy is how far the section has scrolled (set by site.js). The word trails well behind the page, the photo
    and the monster move together only a little, so the word reads as a separate layer further back. */
 .sec-bg .scene-bg { transform: translateY(calc(var(--sy, 0px) * .12)); will-change: transform; }
+
+/* ---- The opening carousel: Sludge, then Grumble ----
+   Two full-width slides side by side in a strip that scrolls sideways and snaps; swipe, arrows or dots move it. */
+.heroes { position: relative; }
+.heroes-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.heroes-track::-webkit-scrollbar { display: none; }
+.heroes-track > .sec { flex: none; width: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.heroes .car-prev, .heroes .car-next { z-index: 6; width: 48px; height: 48px; background: rgba(0, 0, 0, .35); color: #fff; box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, .5); cursor: pointer; transition: opacity .2s, background .15s; }
+.heroes .car-prev { left: var(--pad); } .heroes .car-next { right: var(--pad); }
+.heroes .car-prev:hover, .heroes .car-next:hover { background: rgba(0, 0, 0, .6); }
+.heroes .car-prev:disabled, .heroes .car-next:disabled { opacity: 0; pointer-events: none; }
+.heroes-dots { position: absolute; z-index: 6; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 4px; }
+.heroes-dots button { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.heroes-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #fff; transition: background .2s; }
+.heroes-dots button[aria-current="true"]::before { background: #fff; }
+@media (max-width: 767px) { .heroes .car-prev, .heroes .car-next { display: none; } .heroes-dots { bottom: 12px; } }
+h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
+.btn.soon { cursor: default; border-style: dashed; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; }
+.btn.soon:hover { background: none; color: var(--link); }
+/* Grumble's scene: a studio backdrop drawn in CSS, his name behind him, a soft shadow at his feet. */
+.scene-grumble { background: linear-gradient(#34353a 0%, #45464b 36%, #5c5c62 72%, #4f4e54 84%, #4e4d53 100%); }
+.scene-grumble .scene-word { color: rgba(255, 255, 255, .13); font-size: calc(var(--u) * 430);
+  transform: translate(-50%, -50%) translateY(calc(var(--u) * -400)) translateY(calc(var(--sy, 0px) * .46)); }
+.sec-bg .scene-grumble .scene-fig { width: calc(var(--u) * 800);
+  transform: translate(-50%, -50%) translateY(calc(var(--u) * 70)) translateY(calc(var(--sy, 0px) * .12)); }
+.scene-shadow { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 900); height: calc(var(--u) * 120); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
+  transform: translate(-50%, -50%) translateY(calc(var(--u) * 535)) translateY(calc(var(--sy, 0px) * .12)); }
