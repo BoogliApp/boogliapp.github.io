@@ -345,12 +345,10 @@ figcaption p { margin: 0; }
 h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .btn.soon { cursor: default; border-style: dashed; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; }
 .btn.soon:hover { background: none; color: var(--link); }
-/* Grumble's scene: a studio backdrop drawn in CSS, his name behind him, a soft shadow at his feet. */
-.scene-grumble { background: linear-gradient(#34353a 0%, #45464b 36%, #5c5c62 72%, #4f4e54 84%, #4e4d53 100%); }
+/* Grumble's scene: his own photo backdrop (with him taken out and the sides widened), his name, then him cut from
+   that photo. The photo is 1.2x its own size in the 2560 x 1440 scene, so he is too. */
+.scene-grumble { background: #47484d; }
 .scene-grumble .scene-word { color: rgba(255, 255, 255, .13); font-size: calc(var(--u) * 430);
   transform: translate(-50%, -50%) translateY(calc(var(--u) * -400)) translateY(calc(var(--sy, 0px) * .46)); }
-.sec-bg .scene-grumble .scene-fig { width: calc(var(--u) * 800);
-  transform: translate(-50%, -50%) translateY(calc(var(--u) * 70)) translateY(calc(var(--sy, 0px) * .12)); }
-.scene-shadow { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 900); height: calc(var(--u) * 120); border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
-  transform: translate(-50%, -50%) translateY(calc(var(--u) * 535)) translateY(calc(var(--sy, 0px) * .12)); }
+.sec-bg .scene-grumble .scene-fig { width: calc(var(--u) * 857);
+  transform: translate(-50%, -50%) translate(calc(var(--u) * -1), calc(var(--u) * 2)) translateY(calc(var(--sy, 0px) * .12)); }
