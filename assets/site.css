@@ -346,9 +346,9 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .btn.soon { cursor: default; border-style: dashed; letter-spacing: .08em; text-transform: uppercase; font-size: .9rem; }
 .btn.soon:hover { background: none; color: var(--link); }
 /* Grumble's scene: his own photo backdrop (with him taken out and the sides widened), his name, then him cut from
-   that photo. The photo is 1.2x its own size in the 2560 x 1440 scene, so he is too. */
+   that photo. The photo is scaled so he stands as tall as Sludge (964 units) with his feet on the same line. */
 .scene-grumble { background: #47484d; }
 .scene-grumble .scene-word { color: rgba(255, 255, 255, .13); font-size: calc(var(--u) * 430);
   transform: translate(-50%, -50%) translateY(calc(var(--u) * -400)) translateY(calc(var(--sy, 0px) * .46)); }
-.sec-bg .scene-grumble .scene-fig { width: calc(var(--u) * 857);
-  transform: translate(-50%, -50%) translate(calc(var(--u) * -1), calc(var(--u) * 2)) translateY(calc(var(--sy, 0px) * .12)); }
+.sec-bg .scene-grumble .scene-fig { width: calc(var(--u) * 810);
+  transform: translate(-50%, -50%) translate(calc(var(--u) * -2), calc(var(--u) * 59)) translateY(calc(var(--sy, 0px) * .12)); }
