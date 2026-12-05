@@ -122,4 +122,46 @@
     window.addEventListener('resize', update);
     update();
   });
+
+  // Shipping by ZIP: asks the shop helper for USPS postage, then opens Stripe's checkout with that postage.
+  // If the helper cannot be reached, the Buy button keeps its plain link (flat shipping).
+  document.querySelectorAll('form.ship').forEach(function (form) {
+    var buy = form.parentNode.querySelector('a.btn.buy'), out = form.querySelector('.ship-out'), zip = form.querySelector('input');
+    var api = form.dataset.shop, item = form.dataset.item, quoted = null;
+    if (!buy || !window.fetch) return;
+    form.hidden = false;
+    function say(text, bad) { out.textContent = text; out.classList.toggle('bad', !!bad); }
+    function money(cents) { return '$' + (cents / 100).toFixed(2); }
+    function quote() {
+      var z = zip.value.trim();
+      if (!/^[0-9]{5}$/.test(z)) { say('Enter a 5-digit US ZIP code.', true); zip.focus(); return Promise.resolve(null); }
+      if (quoted && quoted.zip === z) return Promise.resolve(quoted);
+      say('Checking postage…');
+      return fetch(api + '/rate?zip=' + z + '&item=' + encodeURIComponent(item)).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.cents) { say((d && d.error) || 'Could not get shipping. Please try again.', true); return null; }
+        quoted = d;
+        say('Shipping to ' + d.zip + ': ' + money(d.cents) + (d.estimated ? ' (standard rate)' : ' (USPS Ground Advantage)'));
+        return d;
+      }).catch(function () { say('Could not get shipping just now. Buy now uses our standard rate.', true); return null; });
+    }
+    zip.addEventListener('input', function () { quoted = null; });
+    form.addEventListener('submit', function (e) { e.preventDefault(); quote(); });
+    buy.addEventListener('click', function (e) {
+      if (buy.dataset.plain) return;                      // helper failed earlier: let the plain link work
+      e.preventDefault();
+      if (!zip.value.trim()) { say('Enter your ZIP code to see shipping.', true); zip.focus(); return; }
+      buy.setAttribute('aria-busy', 'true');
+      quote().then(function (d) {
+        if (!d) { buy.removeAttribute('aria-busy'); if (!/^[0-9]{5}$/.test(zip.value.trim())) return; buy.dataset.plain = '1'; return; }
+        return fetch(api + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ zip: d.zip, item: item }) }).then(function (r) { return r.json(); }).then(function (c) {
+          if (c && c.url) { location.href = c.url; return; }
+          throw new Error('no checkout');
+        });
+      }).catch(function () {
+        buy.removeAttribute('aria-busy'); buy.dataset.plain = '1';
+        say('Checkout hit a snag. Press Buy now again to use our standard rate.', true);
+      });
+    });
+  });
 })();
