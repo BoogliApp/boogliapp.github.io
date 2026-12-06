@@ -368,3 +368,9 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 /* Preorder product pages */
 .shots.one { grid-template-columns: minmax(0, 1fr); }
 .product-info .tag { display: inline-block; margin: 0 0 .8em; padding: .25em .7em; border: 1px solid currentColor; font-size: var(--small); letter-spacing: .08em; text-transform: uppercase; }
+
+/* Social icons inside the phone menu (the header's own icons are hidden at phone width). */
+.menu { flex-direction: column; gap: 7vmin; }
+.menu-social { display: flex; gap: 28px; align-items: center; color: #000; }
+.menu-social a { display: flex; padding: 8px; color: inherit; }
+.menu-social svg { width: 26px; height: 26px; }
