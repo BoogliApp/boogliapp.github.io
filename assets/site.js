@@ -164,4 +164,9 @@
       });
     });
   });
+
+  // App buttons point at the App Store; on an Android phone send them to Google Play instead.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelectorAll('a.app-link[data-android]').forEach(function (a) { a.href = a.dataset.android; });
+  }
 })();
