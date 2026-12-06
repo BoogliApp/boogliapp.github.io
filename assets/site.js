@@ -165,8 +165,10 @@
     });
   });
 
-  // App buttons point at the App Store; on an Android phone send them to Google Play instead.
-  if (/Android/i.test(navigator.userAgent)) {
-    document.querySelectorAll('a.app-link[data-android]').forEach(function (a) { a.href = a.dataset.android; });
-  }
+  // App buttons open a page with both stores; a phone goes straight to its own store.
+  (function () {
+    var ua = navigator.userAgent, key = /Android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : '');
+    if (!key) return;
+    document.querySelectorAll('a.app-link').forEach(function (a) { if (a.dataset[key]) a.href = a.dataset[key]; });
+  })();
 })();
