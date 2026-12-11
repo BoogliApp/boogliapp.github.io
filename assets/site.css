@@ -374,3 +374,8 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .menu-social { display: flex; gap: 28px; align-items: center; color: #000; }
 .menu-social a { display: flex; padding: 8px; color: inherit; }
 .menu-social svg { width: 26px; height: 26px; }
+
+/* Homepage update (owner-approved 11 December 2026): one filled primary button per group, and room between copy and buttons. */
+.btn.primary { background: var(--link); color: var(--bg); border-color: var(--link); }
+.btn.primary:hover { background: var(--link); color: var(--bg); opacity: .85; }
+.btn-wrap.gap { padding-top: 14px; }
