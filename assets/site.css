@@ -456,7 +456,21 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
   .mk-feature figure img { max-height: 22rem; }
   .mk-feature .btn { width: 100%; }
 }
-/* Meet Sludge breaks out of the white article as a full-width band. Black was tried and the owner did not like a black
-   monster on black (11 December 2026); the band is the pale studio grey of his product photos instead. */
-.mk-feature.band { --band: #ebebeb; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding: 5.5rem 0; margin-bottom: 1rem; }
-@media (max-width: 767px) { .mk-feature.band { padding: 3.5rem 0; } }
+/* Meet Sludge breaks out of the white article as a full-width band built from his studio photograph (the picture the
+   owner sent, 11 December 2026; black and flat grey were both tried first). The photo keeps its own proportions with
+   Sludge about a third of the way across; the wall and floor are carried to both edges of the screen by stretching the
+   photo's outermost strip, so the text sits on the same backdrop. On phones the photo sits above the text. */
+body:has(.mk-feature.scene) { overflow-x: clip; }
+.mk-feature.scene { display: flex; align-items: center; position: relative; overflow: hidden; width: 100vw; max-width: none; margin: 6.5rem 0 1rem calc(50% - 50vw); min-height: clamp(34rem, 42vw, 54rem); background: #e2e2e2; }
+.mk-feature.scene::before, .mk-feature.scene::after { content: ""; position: absolute; top: 0; bottom: 0; background-image: url(sludge-scene.jpg); background-repeat: no-repeat; background-size: 4000% 100%; }
+.mk-feature.scene::before { left: 0; width: 30%; background-position: 0 0; }
+.mk-feature.scene::after { left: 30%; right: 0; background-position: 100% 0; }
+.mk-feature.scene .scene-photo { position: absolute; z-index: 1; top: 0; left: 30%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+.mk-feature.scene .scene-txt { position: relative; z-index: 2; margin-left: 54%; width: min(38%, 36rem); padding: 4rem 0; }
+.mk-feature.scene .scene-txt p { margin-left: 0; margin-right: 0; max-width: none; }
+@media (max-width: 767px) {
+  .mk-feature.scene { display: block; min-height: 0; margin-top: 4rem; }
+  .mk-feature.scene::before, .mk-feature.scene::after { display: none; }
+  .mk-feature.scene .scene-photo { position: static; transform: none; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .mk-feature.scene .scene-txt { margin: 0; width: auto; padding: 2rem var(--pad) 3rem; }
+}
