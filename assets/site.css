@@ -381,6 +381,8 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .btn.primary:hover { background: var(--link); color: var(--bg); opacity: .85; }
 .btn-wrap.gap { padding-top: 14px; }
 .btn-wrap.gap2 { padding-top: 30px; }
+/* The craftsmanship button keeps its title on one line on desktop (owner, 11 December 2026); phones may wrap it. */
+@media (min-width: 768px) { .btn-wrap.gap2 .btn { white-space: nowrap; width: auto; max-width: none; } }
 
 
 /* App-section text: tagline in the heading face, larger paragraph on wide screens, quiet sign-off. */
