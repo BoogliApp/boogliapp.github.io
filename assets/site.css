@@ -386,15 +386,15 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .txt .signoff { font-size: var(--small); color: #595959; margin: 1.2em 0 0; }
 @media (max-width: 767px) { .txt .tagline + .sqsrte-large { font-size: 1rem; } }
 
-/* Witch block: black, text on the left, the hand anchored to the bottom right corner. On phones the hand sits under the text. */
+/* Witch block: black. Text and hand sit as a centred pair; the hand rises from the bottom edge. On phones the hand sits under the text. */
 .sec.witch { display: block; min-height: 0; overflow: hidden; }
 .sec.witch > .wrap { padding: 6.6vmax 0 0; }
-.witch-in { width: min(var(--max), calc(100vw - var(--pad) * 2)); margin: 0 auto; }
-.witch-txt { position: relative; z-index: 1; max-width: min(34rem, 42vw); padding-bottom: 6.6vmax; }
+.witch-in { width: min(1100px, calc(100vw - var(--pad) * 2)); margin: 0 auto; }
+.witch-txt { position: relative; z-index: 1; max-width: min(30rem, 40vw); padding-bottom: 6.6vmax; }
 .witch-txt h2 { margin-top: 0; }
 .txt .witch-note { font-size: var(--small); color: #b8b8b8; margin-top: 1.2em; }
-.witch-hand { position: absolute; right: 0; bottom: 0; width: min(54vw, 820px); height: auto; }
+.witch-hand { position: absolute; right: max(0px, calc(50vw - 610px)); bottom: 0; width: min(50vw, 700px); height: auto; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%); }
 @media (max-width: 767px) {
   .witch-txt { max-width: none; padding-bottom: 0; }
-  .witch-hand { position: static; display: block; width: 96%; margin: 1.5rem 0 0 auto; }
+  .witch-hand { position: static; display: block; width: 92%; margin: 1.5rem auto 0; }
 }
