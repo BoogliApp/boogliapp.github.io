@@ -379,6 +379,7 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .btn.primary { background: var(--link); color: var(--bg); border-color: var(--link); }
 .btn.primary:hover { background: var(--link); color: var(--bg); opacity: .85; }
 .btn-wrap.gap { padding-top: 14px; }
+.btn-wrap.gap2 { padding-top: 30px; }
 
 
 /* App-section text: tagline in the heading face, larger paragraph on wide screens, quiet sign-off. */
