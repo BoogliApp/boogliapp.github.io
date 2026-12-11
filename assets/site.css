@@ -444,3 +444,15 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
   .mk-two, .mk-vids { grid-template-columns: 1fr; }
   .mk-btns .btn { width: 100%; }
 }
+/* Meet Sludge: the arrival. Picture beside the text, price and one button; no card. */
+.mk-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; max-width: 64rem; margin: 6.5rem auto 0; }
+.mk-feature h2 { margin: 0 0 1.5rem; }
+.mk-feature figure img { max-height: 34rem; object-fit: contain; }
+.mk .mk-price { font: 400 var(--h4)/1.2 "Gilda Display", Georgia, serif; color: var(--head); margin: 1.8rem 0 1rem; }
+.mk-feature .btn { min-width: 15rem; }
+@media (min-width: 1600px) { .mk-feature { max-width: 70rem; } }
+@media (max-width: 767px) {
+  .mk-feature { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 4rem; }
+  .mk-feature figure img { max-height: 22rem; }
+  .mk-feature .btn { width: 100%; }
+}
