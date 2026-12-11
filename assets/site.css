@@ -379,3 +379,6 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .btn.primary { background: var(--link); color: var(--bg); border-color: var(--link); }
 .btn.primary:hover { background: var(--link); color: var(--bg); opacity: .85; }
 .btn-wrap.gap { padding-top: 14px; }
+
+/* Witch block: the small note under the text. */
+.txt .witch-note { font-size: var(--small); color: #595959; margin-top: 1.2em; }
