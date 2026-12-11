@@ -387,16 +387,16 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .txt .signoff { font-size: var(--small); color: #595959; margin: 1.2em 0 0; }
 @media (max-width: 767px) { .txt .tagline + .sqsrte-large { font-size: 1rem; } }
 
-/* Witch block: black, on the same grid as the craftsmanship section so the two line up. The hand rises from the bottom
-   edge on the right; on phones it sits under the text. */
+/* Witch block: black, on the same grid as the craftsmanship section so the two line up. The hand is a grid item too
+   (columns 14 to the right edge) and rests on the block's bottom edge; on phones it sits under the text. */
 .sec.witch { display: block; min-height: 0; overflow: hidden; }
-.sec.witch > .wrap { padding: 6.6vmax 0; z-index: 1; }
+.sec.witch > .wrap { padding: 6.6vmax 0; }
 /* On very wide screens the big heading size would break these two headings onto three lines: hold them to two. */
-.sec.witch h2.as-h1, .sec.witch + .sec h2.as-h1 { font-size: min(var(--h1), 4.6rem); }
-.witch-hand { position: absolute; right: max(-30px, calc(50vw - 760px)); bottom: 0; width: min(66vw, 924px); height: auto; z-index: 0; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%); }
+.sec.witch h2.as-h1, .sec.witch + .sec h2.as-h1 { font-size: min(var(--h1), 4.6rem); text-wrap: balance; }
+.witch-hand { display: block; width: 100%; height: auto; margin-bottom: -6.6vmax; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 5%); mask-image: linear-gradient(to left, transparent 0, #000 5%); }
 @media (max-width: 767px) {
   .sec.witch > .wrap { padding-bottom: 0; }
-  .witch-hand { position: static; display: block; width: 121%; max-width: none; margin: 1.5rem 0 0 -6%; }
+  .witch-hand { margin: 1rem 0 0; }
 }
 
 /* Even spacing: blocks after the hero share the same space above and below their content. */
