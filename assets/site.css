@@ -382,3 +382,8 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 
 /* Witch block: the small note under the text. */
 .txt .witch-note { font-size: var(--small); color: #595959; margin-top: 1.2em; }
+
+/* App-section text: tagline in the heading face, larger paragraph on wide screens, quiet sign-off. */
+.txt .tagline { font: 400 var(--h3)/1.15 "Gilda Display", Georgia, serif; letter-spacing: -.02em; color: var(--head); margin: .7em 0 .55em; }
+.txt .signoff { font-size: var(--small); color: #595959; margin: 1.2em 0 0; }
+@media (max-width: 767px) { .txt .tagline + .sqsrte-large { font-size: 1rem; } }
