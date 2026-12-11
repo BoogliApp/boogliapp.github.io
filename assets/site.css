@@ -380,10 +380,21 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .btn.primary:hover { background: var(--link); color: var(--bg); opacity: .85; }
 .btn-wrap.gap { padding-top: 14px; }
 
-/* Witch block: the small note under the text. */
-.txt .witch-note { font-size: var(--small); color: #595959; margin-top: 1.2em; }
 
 /* App-section text: tagline in the heading face, larger paragraph on wide screens, quiet sign-off. */
 .txt .tagline { font: 400 var(--h3)/1.15 "Gilda Display", Georgia, serif; letter-spacing: -.02em; color: var(--head); margin: .7em 0 .55em; }
 .txt .signoff { font-size: var(--small); color: #595959; margin: 1.2em 0 0; }
 @media (max-width: 767px) { .txt .tagline + .sqsrte-large { font-size: 1rem; } }
+
+/* Witch block: black, text on the left, the hand anchored to the bottom right corner. On phones the hand sits under the text. */
+.sec.witch { display: block; min-height: 0; overflow: hidden; }
+.sec.witch > .wrap { padding: 6.6vmax 0 0; }
+.witch-in { width: min(var(--max), calc(100vw - var(--pad) * 2)); margin: 0 auto; }
+.witch-txt { position: relative; z-index: 1; max-width: min(34rem, 42vw); padding-bottom: 6.6vmax; }
+.witch-txt h2 { margin-top: 0; }
+.txt .witch-note { font-size: var(--small); color: #b8b8b8; margin-top: 1.2em; }
+.witch-hand { position: absolute; right: 0; bottom: 0; width: min(54vw, 820px); height: auto; }
+@media (max-width: 767px) {
+  .witch-txt { max-width: none; padding-bottom: 0; }
+  .witch-hand { position: static; display: block; width: 96%; margin: 1.5rem 0 0 auto; }
+}
