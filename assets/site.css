@@ -402,17 +402,18 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 /* Even spacing: blocks after the hero share the same space above and below their content. */
 .sec.pad-m > .wrap { padding: 6.6vmax 0; }
 
-/* The making-of article (from-the-workshop/smart-phone-character): text held to a reading width, pictures in grids
-   with captions, brand lines set large, a centred ending. Its markup comes from static/making-of.md. */
-.mk > p, .mk > h2, .mk > .btn-wrap, .mk > .mk-card, .mk > .mk-one { max-width: 42rem; }
-.mk p { font-size: 1.125rem; line-height: 1.7; margin: 0 0 1.1em; }
-.mk .mk-sub { font: 400 var(--h3)/1.2 "Gilda Display", Georgia, serif; letter-spacing: -.02em; margin: 0 0 1.6rem; color: var(--head); }
+/* The making-of article (from-the-workshop/smart-phone-character): everything on one centre line. Text is held to a
+   reading width, pictures sit in grids with captions, brand lines are set large. Markup: static/making-of.html. */
+.post:has(.mk) .post-title { text-align: center; max-width: 14em; margin-left: auto; margin-right: auto; text-wrap: balance; }
+.mk p { font-size: 1.125rem; line-height: 1.7; margin: 0 auto 1.1em; max-width: 42rem; }
+.mk h2 { margin: 5rem auto 1.5rem; max-width: 42rem; }
+.mk > .mk-card, .mk > .mk-one { max-width: 42rem; margin-left: auto; margin-right: auto; }
+.mk .mk-sub { font: 400 var(--h3)/1.2 "Gilda Display", Georgia, serif; letter-spacing: -.02em; margin: 0 auto 2.4rem; color: var(--head); text-align: center; }
 .mk .mk-lead { font-size: var(--large); line-height: 1.6; }
-.mk h2 { margin: 5rem 0 1.5rem; }
-.mk .mk-line { font: 400 var(--h3)/1.2 "Gilda Display", Georgia, serif; letter-spacing: -.02em; margin: 2.2rem 0; color: var(--head); }
+.mk .mk-line { font: 400 var(--h3)/1.2 "Gilda Display", Georgia, serif; letter-spacing: -.02em; margin: 2.2rem auto; color: var(--head); }
 .mk figure { margin: 0; } .mk figure img { display: block; width: 100%; height: auto; }
 .mk figcaption { font-size: .82rem; line-height: 1.4; color: #777; padding-top: 8px; }
-.mk-grid { display: grid; gap: 28px 16px; margin: 2.4rem 0 0; }
+.mk-grid { display: grid; gap: 28px 16px; margin: 2.4rem auto 0; max-width: 64rem; }
 .mk-one { margin-top: 2.4rem; }
 .mk-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mk-three img { aspect-ratio: 1; object-fit: cover; background: #f5f5f5; }
@@ -421,13 +422,19 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .mk-three .wide img[src*="5a8ba778"] { object-fit: cover; }
 .mk-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mk-vids { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
-.mk-card, .mk-btn { margin-top: 2rem; }
-.mk-end { text-align: center; margin: 5rem auto 0; padding-top: 4rem; border-top: 1px solid rgba(0,0,0,.14); }
-.mk-end p { margin-left: auto; margin-right: auto; max-width: 42rem; }
-.mk-end .mk-line { font-size: var(--h2); margin: 0 auto 2.2rem; }
+.mk-card { margin-top: 2rem; }
 .mk .btn { text-decoration: none; }
+.mk-end { text-align: center; margin: 3.5rem auto 0; }
+.mk-end .mk-line { font-size: var(--h2); margin: 0 auto 2.2rem; }
 .mk-btns { gap: 14px; flex-wrap: wrap; margin-top: 2.4rem; }
 .mk-btns .btn { min-width: 15rem; }
+@media (min-width: 1600px) {
+  .mk p { font-size: 1.3rem; max-width: 46rem; }
+  .mk h2, .mk > .mk-card, .mk > .mk-one { max-width: 46rem; }
+  .mk .mk-lead { font-size: 1.5rem; }
+  .mk figcaption { font-size: .9rem; }
+  .mk-grid { max-width: 70rem; }
+}
 @media (max-width: 767px) {
   .mk p { font-size: 1.05rem; }
   .mk h2 { margin-top: 3.5rem; }
