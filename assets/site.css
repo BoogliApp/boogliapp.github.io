@@ -390,11 +390,11 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .sec.witch { display: block; min-height: 0; overflow: hidden; }
 .sec.witch > .wrap { padding: 6.6vmax 0 0; }
 .witch-in { width: min(1100px, calc(100vw - var(--pad) * 2)); margin: 0 auto; }
-.witch-txt { position: relative; z-index: 1; max-width: min(28rem, 36vw); padding-bottom: 6.6vmax; }
+.witch-txt { position: relative; z-index: 1; max-width: min(26rem, 34vw); padding-bottom: 6.6vmax; }
 .witch-txt h2 { margin-top: 0; }
 .txt .witch-note { font-size: var(--small); color: #b8b8b8; margin-top: 1.2em; }
-.witch-hand { position: absolute; right: max(0px, calc(50vw - 700px)); bottom: 0; width: min(60vw, 840px); height: auto; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%); }
+.witch-hand { position: absolute; right: max(-30px, calc(50vw - 760px)); bottom: 0; width: min(66vw, 924px); height: auto; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%); }
 @media (max-width: 767px) {
   .witch-txt { max-width: none; padding-bottom: 0; }
-  .witch-hand { position: static; display: block; width: 110%; max-width: none; margin: 1.5rem 0 0 -3%; }
+  .witch-hand { position: static; display: block; width: 121%; max-width: none; margin: 1.5rem 0 0 -6%; }
 }
