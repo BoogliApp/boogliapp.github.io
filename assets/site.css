@@ -478,3 +478,16 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
   .mk-feature.scene .scene-photo { position: static; transform: none; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
   .mk-feature.scene .scene-txt { margin: 0; width: auto; padding: 2rem var(--pad) 3rem; }
 }
+/* A little magic in the witch block (owner, 11 December 2026): small sparkles twinkle and drift up around the words, and a
+   soft green glow breathes behind the heading. Decoration only; it stops for visitors who ask for reduced motion. */
+.witch-magic { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.witch-magic::before { content: ""; position: absolute; left: 4%; top: 12%; width: 46%; height: 70%; background: radial-gradient(closest-side, rgba(155, 226, 43, .16), transparent 70%); animation: witch-glow 7s ease-in-out infinite; }
+.witch-magic i { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); background: #c6f06a; opacity: 0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 6px rgba(198, 240, 106, .9));
+  animation: witch-spark var(--t) ease-in-out var(--d) infinite; }
+.witch-magic i.w { background: #fff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, .9)); }
+@keyframes witch-spark { 0% { opacity: 0; transform: translateY(14px) scale(.2) rotate(0deg); } 35% { opacity: .95; transform: translateY(0) scale(1) rotate(45deg); } 60% { opacity: .5; } 100% { opacity: 0; transform: translateY(-34px) scale(.3) rotate(90deg); } }
+@keyframes witch-glow { 0%, 100% { opacity: .45; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.05); } }
+.sec.witch > .wrap { position: relative; z-index: 1; }
+@media (max-width: 767px) { .witch-magic::before { width: 92%; height: 46%; top: 4%; } }
+@media (prefers-reduced-motion: reduce) { .witch-magic i, .witch-magic::before { animation: none; } .witch-magic i { opacity: .55; } }
