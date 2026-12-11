@@ -456,9 +456,7 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
   .mk-feature figure img { max-height: 22rem; }
   .mk-feature .btn { width: 100%; }
 }
-/* Meet Sludge breaks out of the white article as a full-width black band (owner, 11 December 2026). A soft grey glow
-   behind the figure keeps a black monster readable on black. */
-.mk-feature.t-black { background: #000; color: var(--fg); box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); padding: 5.5rem 0; margin-bottom: 1rem; }
-.mk-feature.t-black p { color: var(--fg); }
-.mk-feature.t-black figure { background: radial-gradient(closest-side, #5a5a5a 0, #2a2a2a 45%, transparent 100%); }
-@media (max-width: 767px) { .mk-feature.t-black { padding: 3.5rem 0; } }
+/* Meet Sludge breaks out of the white article as a full-width band. Black was tried and the owner did not like a black
+   monster on black (11 December 2026); the band is the pale studio grey of his product photos instead. */
+.mk-feature.band { --band: #ebebeb; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding: 5.5rem 0; margin-bottom: 1rem; }
+@media (max-width: 767px) { .mk-feature.band { padding: 3.5rem 0; } }
