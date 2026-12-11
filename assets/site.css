@@ -399,3 +399,6 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
   .witch-txt { max-width: none; padding-bottom: 0; }
   .witch-hand { position: static; display: block; width: 121%; max-width: none; margin: 1.5rem 0 0 -6%; }
 }
+
+/* Even spacing: blocks after the hero share the same space above and below their content. */
+.sec.pad-m > .wrap { padding: 6.6vmax 0; }
