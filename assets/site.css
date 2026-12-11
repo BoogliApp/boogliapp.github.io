@@ -387,16 +387,15 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .txt .signoff { font-size: var(--small); color: #595959; margin: 1.2em 0 0; }
 @media (max-width: 767px) { .txt .tagline + .sqsrte-large { font-size: 1rem; } }
 
-/* Witch block: black. Text and hand sit as a centred pair; the hand rises from the bottom edge. On phones the hand sits under the text. */
+/* Witch block: black, on the same grid as the craftsmanship section so the two line up. The hand rises from the bottom
+   edge on the right; on phones it sits under the text. */
 .sec.witch { display: block; min-height: 0; overflow: hidden; }
-.sec.witch > .wrap { padding: 6.6vmax 0 0; }
-.witch-in { width: min(1100px, calc(100vw - var(--pad) * 2)); margin: 0 auto; }
-.witch-txt { position: relative; z-index: 1; max-width: min(26rem, 34vw); padding-bottom: 6.6vmax; }
-.witch-txt h2 { margin-top: 0; }
-.txt .witch-note { font-size: var(--small); color: #b8b8b8; margin-top: 1.2em; }
-.witch-hand { position: absolute; right: max(-30px, calc(50vw - 760px)); bottom: 0; width: min(66vw, 924px); height: auto; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%); }
+.sec.witch > .wrap { padding: 6.6vmax 0; z-index: 1; }
+/* On very wide screens the big heading size would break these two headings onto three lines: hold them to two. */
+.sec.witch h2.as-h1, .sec.witch + .sec h2.as-h1 { font-size: min(var(--h1), 4.6rem); }
+.witch-hand { position: absolute; right: max(-30px, calc(50vw - 760px)); bottom: 0; width: min(66vw, 924px); height: auto; z-index: 0; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 7%); mask-image: linear-gradient(to left, transparent 0, #000 7%); }
 @media (max-width: 767px) {
-  .witch-txt { max-width: none; padding-bottom: 0; }
+  .sec.witch > .wrap { padding-bottom: 0; }
   .witch-hand { position: static; display: block; width: 121%; max-width: none; margin: 1.5rem 0 0 -6%; }
 }
 
