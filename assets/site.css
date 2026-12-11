@@ -425,7 +425,9 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .mk-vids { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
 .mk-card { margin-top: 2rem; }
 .mk .btn { text-decoration: none; }
-.mk-end { text-align: center; margin: 3.5rem auto 0; }
+.mk-end { text-align: center; margin: 4rem auto 0; }
+/* A short centred rule marks the turn from the story to the closing lines. */
+.mk-end::before { content: ""; display: block; width: 4.5rem; height: 1px; background: rgba(0,0,0,.35); margin: 0 auto 3.2rem; }
 .mk-end .mk-line { font-size: var(--h2); margin: 0 auto 2.2rem; }
 .mk-btns { gap: 14px; flex-wrap: wrap; margin-top: 2.4rem; }
 .mk-btns .btn { min-width: 15rem; }
