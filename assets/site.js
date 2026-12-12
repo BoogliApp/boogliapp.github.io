@@ -199,19 +199,30 @@
     }
     badge();
 
-    // Product pages: "Add to cart" under Buy now / Preorder now.
+    // Product pages (owner, 12 Dec 2026): one way to buy. A quantity picker and an "Add to cart" button replace the
+    // ZIP box and the Buy now / Preorder now link, which stay in the page for visitors without scripts.
     document.querySelectorAll('form.ship[data-item]').forEach(function (form) {
       var item = form.dataset.item, buy = form.parentNode.querySelector('a.btn.buy');
       if (!ITEMS[item] || !buy) return;
-      var add = el('button', 'btn add', 'Add to cart'), msg = el('p', 'added'); add.type = 'button'; msg.setAttribute('role', 'status');
+      form.hidden = true; form.classList.add('replaced'); buy.hidden = true; buy.style.display = 'none';
+      var wrap = el('div', 'add-row'), lab = el('label', 'qty-label', 'Quantity'), sel = el('select', 'qty'), add = el('button', 'btn primary add', 'Add to cart');
+      var msg = el('p', 'added'); msg.setAttribute('role', 'status'); add.type = 'button'; sel.id = 'qty-' + item; lab.htmlFor = sel.id;
+      for (var i = 1; i <= MAX; i++) { var o = el('option', null, String(i)); o.value = i; sel.appendChild(o); }
+      var q = el('div', 'qty-box'); q.appendChild(lab); q.appendChild(sel);
+      wrap.appendChild(q); wrap.appendChild(add);
+      buy.parentNode.insertBefore(wrap, buy); buy.parentNode.insertBefore(msg, buy);
       var note = buy.parentNode.querySelector('.buy-note');
-      buy.parentNode.insertBefore(add, note || buy.nextSibling); buy.parentNode.insertBefore(msg, note || add.nextSibling);
+      if (note) note.textContent = ITEMS[item].preorder ? 'Preorder: charged at checkout, ships January 2, 2027. Postage to your ZIP is shown in your cart.'
+                                                   : 'Postage to your ZIP is shown in your cart. Secure checkout by Stripe. Ships within the United States.';
       add.addEventListener('click', function () {
-        var c = read(), n = c[item] || 0;
-        if (n >= MAX) { msg.textContent = 'You have the most we can send in one order (' + MAX + ').'; return; }
-        c[item] = n + 1; write(c);
-        msg.innerHTML = ''; msg.appendChild(document.createTextNode(ITEMS[item].name + ' is in your cart (' + c[item] + '). '));
-        var a = el('a', null, 'View cart'); a.href = root + 'cart/'; msg.appendChild(a);
+        var c = read(), have = c[item] || 0, want = parseInt(sel.value, 10) || 1, n = Math.min(MAX, have + want);
+        msg.textContent = '';
+        if (have >= MAX) { msg.appendChild(document.createTextNode('You already have ' + MAX + ' ' + ITEMS[item].name + ' in your cart, the most for one order. ')); }
+        else {
+          c[item] = n; write(c);
+          msg.appendChild(document.createTextNode((n - have) + ' ' + ITEMS[item].name + ' added' + (n < have + want ? ' (' + MAX + ' is the most per order)' : '') + '. '));
+        }
+        var a = el('a', 'btn go-cart', 'View cart and check out'); a.href = root + 'cart/'; msg.appendChild(a);
       });
     });
 

@@ -498,8 +498,6 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .cart-link svg { width: 18px; height: 18px; }
 .cart-link b { font-weight: 400; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: currentColor; display: inline-grid; place-items: center; font-size: 12px; }
 .cart-link b span { color: var(--bg, #fff); }
-.btn.add { margin-top: 10px; background: none; cursor: pointer; font: inherit; }
-.added { font-size: var(--small); margin: 8px 0 0; }
 .cart-page { max-width: 760px; margin: 0 auto; }
 .cart-page h2 { margin-top: 0; }
 .cart-rows { list-style: none; margin: 24px 0; padding: 0; border-top: 1px solid rgba(0,0,0,.15); }
@@ -525,3 +523,13 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
   .cart-sum { max-width: none; }
 }
 .txt.cart-page ul.cart-rows { padding-left: 0; margin-left: 0; } .txt.cart-page ul.cart-rows li { margin: 0; }
+
+/* Product page buying (12 Dec 2026): quantity + Add to cart replace Buy now and the ZIP box when scripts run. */
+.add-row { display: flex; gap: 12px; align-items: flex-end; margin-top: 1.6em; }
+.qty-box { display: grid; gap: 6px; font-size: var(--small); }
+.qty-box select { font: inherit; font-size: 1rem; padding: .78rem .7rem; border: 1px solid #000; background: #fff; border-radius: 0; min-width: 4.5rem; }
+.add-row .btn.add { flex: 1; margin: 0; cursor: pointer; font: inherit; justify-content: center; }
+.added { margin: 12px 0 0; font-size: var(--small); }
+.added .btn.go-cart { display: flex; justify-content: center; margin-top: 10px; }
+.added:empty { display: none; }
+.add-row .btn.add, .qty-box select { height: 56px; min-height: 0; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
