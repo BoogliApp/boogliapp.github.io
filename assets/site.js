@@ -181,6 +181,20 @@
     function count(c) { return Object.keys(c).reduce(function (s, k) { return s + c[k]; }, 0); }
     function money(cents) { return '$' + (cents / 100).toFixed(2); }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    var API = (document.querySelector('[data-shop]') || { dataset: {} }).dataset.shop || 'https://boogli-shop.boogli.workers.dev';
+    // Flat shipping for a cart, from the helper (the same numbers Stripe will charge).
+    function shipping(c) {
+      var p = Object.keys(c).map(function (k) { return k + ':' + c[k]; }).join(',');
+      return fetch(API + '/rate?items=' + encodeURIComponent(p)).then(function (r) { return r.json(); }).then(function (d) { return d && d.cents != null ? d : null; }).catch(function () { return null; });
+    }
+    // Opens Stripe's checkout for the whole cart. onFail is called if it cannot.
+    function checkoutNow(btn, onFail) {
+      var c = read(); if (!count(c)) return;
+      btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+      fetch(API + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: c }) })
+        .then(function (r) { return r.json(); }).then(function (r) { if (r && r.url) { location.href = r.url; return; } throw new Error('no checkout'); })
+        .catch(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); onFail && onFail(); });
+    }
 
     // Quantity stepper (− 1 +) used on product pages and in the cart. onChange gets the new number.
     function stepper(value, max, label, onChange) {
@@ -213,6 +227,35 @@
     }
     badge();
 
+    // Slide-in panel after "Add to cart": what's in the cart, totals, Checkout and View cart. Esc, the close button
+    // or a click outside closes it; focus goes into the panel and back to the button afterwards.
+    var panel = null, lastFocus = null;
+    function closePanel() { if (!panel) return; panel.classList.remove('open'); document.documentElement.classList.remove('panel-open'); setTimeout(function () { if (panel) panel.hidden = true; }, 250); if (lastFocus) lastFocus.focus(); }
+    function openPanel(added) {
+      var c = read(), keys = Object.keys(c);
+      if (!panel) {
+        panel = el('div', 'cart-panel'); panel.hidden = true;
+        panel.innerHTML = '<div class="cp-back"></div><aside class="cp-box" role="dialog" aria-modal="true" aria-labelledby="cp-title" tabindex="-1"><div class="cp-head"><h2 id="cp-title">Added to your cart</h2><button type="button" class="cp-close" aria-label="Close">\u00d7</button></div><ul class="cp-list"></ul><dl class="cp-sum"></dl><p class="cp-msg" role="status"></p><button type="button" class="btn primary cp-go">Checkout</button><a class="btn cp-view">View cart</a><button type="button" class="cp-keep">Keep shopping</button></aside>';
+        document.body.appendChild(panel);
+        panel.querySelector('.cp-back').addEventListener('click', closePanel);
+        panel.querySelector('.cp-close').addEventListener('click', closePanel);
+        panel.querySelector('.cp-keep').addEventListener('click', closePanel);
+        panel.querySelector('.cp-view').href = root + 'cart/';
+        panel.querySelector('.cp-go').addEventListener('click', function () { checkoutNow(this, function () { panel.querySelector('.cp-msg').textContent = 'Checkout hit a snag. Please try again, or email hello@boogli.com.'; }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && !panel.hidden) closePanel(); });
+      }
+      var list = panel.querySelector('.cp-list'), sum = panel.querySelector('.cp-sum'), sub = 0; list.textContent = ''; panel.querySelector('.cp-msg').textContent = '';
+      keys.forEach(function (k) {
+        var it = ITEMS[k], li = el('li', k === added ? 'just' : ''), img = el('img'); img.src = root + it.img; img.alt = ''; img.width = 64; img.height = 64;
+        var t = el('div'); t.appendChild(el('strong', null, it.name)); t.appendChild(el('span', null, 'Qty ' + c[k] + ' \u00b7 ' + it.note));
+        li.appendChild(img); li.appendChild(t); li.appendChild(el('span', 'cp-amt', money(it.cents * c[k]))); list.appendChild(li); sub += it.cents * c[k];
+      });
+      sum.innerHTML = '<dt>Subtotal</dt><dd>' + money(sub) + '</dd><dt>Shipping</dt><dd class="sh">\u2026</dd><dt class="total">Total</dt><dd class="total tt">' + money(sub) + '</dd>';
+      shipping(c).then(function (d) { if (!d) { sum.querySelector('.sh').textContent = 'At checkout'; return; } sum.querySelector('.sh').textContent = money(d.cents); sum.querySelector('.tt').textContent = money(sub + d.cents); });
+      lastFocus = document.activeElement; panel.hidden = false;
+      requestAnimationFrame(function () { panel.classList.add('open'); document.documentElement.classList.add('panel-open'); panel.querySelector('.cp-box').focus(); });
+    }
+
     // Product pages (owner, 12 Dec 2026): one way to buy. A quantity picker and an "Add to cart" button replace the
     // ZIP box and the Buy now / Preorder now link, which stay in the page for visitors without scripts.
     document.querySelectorAll('form.ship[data-item]').forEach(function (form) {
@@ -236,6 +279,8 @@
           add.textContent = '\u2713 Added to cart'; add.classList.add('done'); add.disabled = true;
           clearTimeout(add._t); add._t = setTimeout(function () { add.textContent = 'Add to cart'; add.classList.remove('done'); add.disabled = false; }, 1800);
           if (n < have + want) msg.appendChild(document.createTextNode(MAX + ' is the most per order. '));
+          openPanel(item);
+          return;
         }
         var a = el('a', 'btn go-cart', 'View cart and check out'); a.href = root + 'cart/'; msg.appendChild(a);
       });
@@ -249,6 +294,7 @@
       var c = read(), keys = Object.keys(c);
       box.textContent = '';
       if (!keys.length) {
+        var oldBar = document.querySelector('.cart-bar'); if (oldBar) oldBar.classList.remove('show');
         var p = el('p', 'cart-empty', 'Your cart is empty. '); var a = el('a', null, 'Meet the monsters'); a.href = root + 'store/'; p.appendChild(a); box.appendChild(p); return;
       }
       var list = el('ul', 'cart-rows'), sub = 0;
@@ -285,15 +331,15 @@
           d.items = itemsParam; quoted = d; say(''); show(d); return d;
         }).catch(function () { say('Could not reach checkout just now. Please try again.', true); return null; });
       }
-      go.addEventListener('click', function () {
-        go.setAttribute('aria-busy', 'true'); go.disabled = true;
-        quote().then(function (d) {
-          if (!d) { go.disabled = false; go.removeAttribute('aria-busy'); return; }
-          var items = {}; keys.forEach(function (k) { items[k] = c[k]; });
-          return fetch(api + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: items }) })
-            .then(function (r) { return r.json(); }).then(function (r) { if (r && r.url) { location.href = r.url; return; } throw new Error((r && r.error) || 'no checkout'); });
-        }).catch(function () { go.disabled = false; go.removeAttribute('aria-busy'); say('Checkout hit a snag. Please try again, or email hello@boogli.com.', true); });
-      });
+      go.addEventListener('click', function () { checkoutNow(go, function () { say('Checkout hit a snag. Please try again, or email hello@boogli.com.', true); }); });
+      // Phones: a bar fixed to the bottom with the total and Checkout, shown while the main button is out of view.
+      var bar = document.querySelector('.cart-bar');
+      if (!bar) { bar = el('div', 'cart-bar'); bar.innerHTML = '<span class="cb-total"></span><button type="button" class="btn primary">Checkout</button>'; document.body.appendChild(bar);
+        bar.querySelector('button').addEventListener('click', function () { checkoutNow(this, function () { say('Checkout hit a snag. Please try again, or email hello@boogli.com.', true); }); }); }
+      var setBar = function (t) { bar.querySelector('.cb-total').textContent = 'Total ' + t; };
+      setBar(money(sub));
+      var oldShow = show; show = function (d) { oldShow(d); setBar(money(sub + d.cents)); };
+      if (window.IntersectionObserver) { if (box._io) box._io.disconnect(); box._io = new IntersectionObserver(function (en) { bar.classList.toggle('show', !en[0].isIntersecting); }); box._io.observe(go); }
       quote();
     }
     draw();

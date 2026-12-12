@@ -549,3 +549,35 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 
 /* Add to cart confirms on the button for a moment (12 Dec 2026). */
 .add-row .btn.add.done, .add-row .btn.add.done:disabled { opacity: 1; cursor: default; }
+
+/* Cart UX pass (12 Dec 2026): cart link at the right, 44px touch targets, phone checkout bar, slide-in panel. */
+.cart-link { margin-left: auto; margin-right: 0; }
+.cart-link.on + .social { margin-left: 22px; }
+@media (max-width: 767px) { .cart-link.on ~ .burger { margin-left: 10px; } .cart-link span:not(b span) { display: none; } }
+.cart-row .stepper { height: 44px; }
+.cart-row .stepper .st-btn { width: 44px; }
+.cart-row .rm { padding: 10px 4px; margin-top: 0; }
+.cart-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; align-items: center; gap: 14px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid rgba(0,0,0,.15); box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
+.cart-bar .cb-total { font-weight: 700; white-space: nowrap; }
+.cart-bar .btn { flex: 1; display: flex; align-items: center; justify-content: center; height: 48px; padding: 0 16px; cursor: pointer; font: inherit; }
+@media (max-width: 767px) { .cart-bar.show { display: flex; } }
+.cart-panel { position: fixed; inset: 0; z-index: 200; }
+.cart-panel[hidden] { display: none; }
+.cart-panel .cp-back { position: absolute; inset: 0; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .25s; }
+.cart-panel .cp-box { position: absolute; top: 0; right: 0; bottom: 0; width: min(400px, 92vw); background: #fff; color: #000; padding: 22px 22px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; overflow-y: auto; transform: translateX(100%); transition: transform .25s ease; outline: none; }
+.cart-panel.open .cp-back { opacity: 1; } .cart-panel.open .cp-box { transform: none; }
+.cp-head { display: flex; align-items: center; justify-content: space-between; }
+.cp-head h2 { margin: 0; font-size: 1.5rem; }
+.cp-close { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: inherit; }
+.cp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,.15); }
+.cp-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.15); }
+.cp-list img { width: 64px; height: 64px; object-fit: contain; background: #ececec; }
+.cp-list strong { display: block; font-family: "Gilda Display", Georgia, serif; font-weight: 400; font-size: 1.1rem; }
+.cp-list span { font-size: var(--small); opacity: .75; } .cp-list .cp-amt { opacity: 1; font-size: 1rem; }
+.cp-sum { display: grid; grid-template-columns: 1fr auto; gap: 6px 0; margin: 0; } .cp-sum dt, .cp-sum dd { margin: 0; } .cp-sum dd { text-align: right; }
+.cp-sum .total { font-weight: 700; border-top: 1px solid rgba(0,0,0,.15); padding-top: 6px; }
+.cp-msg { margin: 0; font-size: var(--small); color: #b00020; } .cp-msg:empty { display: none; }
+.cp-box .btn { display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 16px; cursor: pointer; font: inherit; }
+.cp-keep { border: 0; background: none; text-decoration: underline; cursor: pointer; font: inherit; padding: 10px; color: inherit; }
+@media (prefers-reduced-motion: reduce) { .cart-panel .cp-box, .cart-panel .cp-back { transition: none; } }
+.panel-open, .panel-open body { overflow: hidden; }
