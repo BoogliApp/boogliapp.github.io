@@ -224,8 +224,8 @@
       wrap.appendChild(sel); wrap.appendChild(add);
       buy.parentNode.insertBefore(wrap, buy); buy.parentNode.insertBefore(msg, buy);
       var note = buy.parentNode.querySelector('.buy-note');
-      if (note) note.textContent = ITEMS[item].preorder ? 'Preorder: charged at checkout, ships January 2, 2027. Postage to your ZIP is shown in your cart.'
-                                                   : 'Postage to your ZIP is shown in your cart. Secure checkout by Stripe. Ships within the United States.';
+      if (note) note.textContent = ITEMS[item].preorder ? 'Preorder: charged at checkout, ships January 2, 2027. Flat-rate shipping: $9.99 for one, $14.99 for two, $19.99 for three.'
+                                                   : 'Flat-rate shipping: $9.99 for one, $14.99 for two, $19.99 for three. Secure checkout by Stripe.';
       add.addEventListener('click', function () {
         var c = read(), have = c[item] || 0, want = sel.get(), n = Math.min(MAX, have + want);
         msg.textContent = '';
@@ -241,8 +241,7 @@
     // Cart page.
     var box = document.getElementById('cart');
     if (!box) return;
-    var api = box.dataset.shop, quoted = null, zipValue = '';
-    try { zipValue = localStorage.getItem(KEY + '-zip') || ''; } catch (e) {}
+    var api = box.dataset.shop, quoted = null;
     function draw() {
       var c = read(), keys = Object.keys(c);
       box.textContent = '';
@@ -266,42 +265,33 @@
       var sum = el('div', 'cart-sum');
       var pre = keys.filter(function (k) { return ITEMS[k].preorder; }), now = keys.filter(function (k) { return !ITEMS[k].preorder; });
       if (pre.length && now.length) sum.appendChild(el('p', 'cart-split', 'Your order ships in two parts: ' + now.map(function (k) { return ITEMS[k].name; }).join(' and ') +
-        ' ships now, and ' + pre.map(function (k) { return ITEMS[k].name; }).join(' and ') + ' ships January 2, 2027. Each monster comes in its own box, and postage covers each box.'));
-      var form = el('form', 'ship cart-ship'); form.noValidate = true;
-      form.innerHTML = '<label for="cart-zip">Shipping: enter your ZIP code</label><div class="ship-row"><input id="cart-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code"><button class="btn" type="submit">Get shipping</button></div><p class="ship-out" role="status"></p>';
-      var zip = form.querySelector('input'), out = form.querySelector('.ship-out'); zip.value = zipValue;
+        ' ships now, and ' + pre.map(function (k) { return ITEMS[k].name; }).join(' and ') + ' ships January 2, 2027. Shipping is charged for each shipment.'));
+      var out = el('p', 'ship-out cart-ship'); out.setAttribute('role', 'status');
       function say(t, bad) { out.textContent = t; out.classList.toggle('bad', !!bad); }
-      var dl = el('dl'); dl.innerHTML = '<dt>Subtotal</dt><dd>' + money(sub) + '</dd><dt>Shipping</dt><dd class="sh">Enter your ZIP</dd><dt class="total">Total</dt><dd class="total tt">' + money(sub) + '</dd>';
+      var dl = el('dl'); dl.innerHTML = '<dt>Subtotal</dt><dd>' + money(sub) + '</dd><dt>Shipping</dt><dd class="sh">…</dd><dt class="total">Total</dt><dd class="total tt">' + money(sub) + '</dd>';
       var go = el('button', 'btn primary checkout', 'Checkout'); go.type = 'button';
-      sum.appendChild(form); sum.appendChild(dl); sum.appendChild(go);
-      sum.appendChild(el('p', 'buy-note', 'Secure checkout by Stripe. Ships within the United States.'));
+      sum.appendChild(dl); sum.appendChild(out); sum.appendChild(go);
+      sum.appendChild(el('p', 'buy-note', 'Flat-rate shipping by USPS Ground Advantage within the United States. Secure checkout by Stripe; you enter your address there.'));
       box.appendChild(sum);
       var itemsParam = keys.map(function (k) { return k + ':' + c[k]; }).join(',');
       function show(d) { dl.querySelector('.sh').textContent = money(d.cents); dl.querySelector('.tt').textContent = money(sub + d.cents); }
       function quote() {
-        var z = zip.value.trim();
-        if (!/^[0-9]{5}$/.test(z)) { say('Enter a 5-digit US ZIP code.', true); zip.focus(); return Promise.resolve(null); }
-        if (quoted && quoted.zip === z && quoted.items === itemsParam) return Promise.resolve(quoted);
-        say('Checking postage…');
-        return fetch(api + '/rate?zip=' + z + '&items=' + encodeURIComponent(itemsParam)).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d || !d.cents) { say((d && d.error) || 'Could not get shipping. Please try again.', true); return null; }
-          d.items = itemsParam; quoted = d; zipValue = z; try { localStorage.setItem(KEY + '-zip', z); } catch (e) {}
-          say('USPS Ground Advantage to ' + d.zip + (d.packages > 1 ? ', ' + d.packages + ' packages' : '') + ': ' + money(d.cents)); show(d); return d;
-        }).catch(function () { say('Could not get shipping just now. Please try again.', true); return null; });
+        if (quoted && quoted.items === itemsParam) return Promise.resolve(quoted);
+        return fetch(api + '/rate?items=' + encodeURIComponent(itemsParam)).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || d.cents == null) { say((d && d.error) || 'Could not work out shipping. Please try again.', true); return null; }
+          d.items = itemsParam; quoted = d; say(''); show(d); return d;
+        }).catch(function () { say('Could not reach checkout just now. Please try again.', true); return null; });
       }
-      zip.addEventListener('input', function () { quoted = null; });
-      form.addEventListener('submit', function (e) { e.preventDefault(); quote(); });
       go.addEventListener('click', function () {
-        if (!zip.value.trim()) { say('Enter your ZIP code to see shipping.', true); zip.focus(); return; }
         go.setAttribute('aria-busy', 'true'); go.disabled = true;
         quote().then(function (d) {
           if (!d) { go.disabled = false; go.removeAttribute('aria-busy'); return; }
           var items = {}; keys.forEach(function (k) { items[k] = c[k]; });
-          return fetch(api + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ zip: d.zip, items: items }) })
+          return fetch(api + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ items: items }) })
             .then(function (r) { return r.json(); }).then(function (r) { if (r && r.url) { location.href = r.url; return; } throw new Error((r && r.error) || 'no checkout'); });
-        }).catch(function (e) { go.disabled = false; go.removeAttribute('aria-busy'); say('Checkout hit a snag. Please try again, or email hello@boogli.com.', true); });
+        }).catch(function () { go.disabled = false; go.removeAttribute('aria-busy'); say('Checkout hit a snag. Please try again, or email hello@boogli.com.', true); });
       });
-      if (zipValue) quote();
+      quote();
     }
     draw();
     window.addEventListener('storage', function (e) { if (e.key === KEY) { quoted = null; draw(); badge(); } });
