@@ -596,3 +596,12 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 /* Render notes for Grumble (12 Dec 2026): his photos are 3D renders until a finished piece is photographed. */
 .shot-note { margin: 10px 0 0; font-size: .82rem; line-height: 1.4; color: #777; }
 .shop-grid .tile-note { margin: 2px 0 0; font-size: .8rem; color: #777; }
+
+/* Home video edge (12 Dec 2026): Chrome on Windows decodes the video's white a shade darker than the page, which
+   showed as a faint box. Fade the outer edge so there is no hard line; the phone sits well inside the faded band. */
+.vid.native video {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
