@@ -622,3 +622,6 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .how-to .txt > h2 + p { font-size: var(--large); }
 .how-to h4 { margin-top: 2.6rem; }
 .how-to .how-get { text-align: center; }
+
+/* Footer links on one line on wider screens (12 Dec 2026); phones still wrap, as they must. */
+@media (min-width: 900px) { .foot p:has(a[href$="privacy/"]) { white-space: nowrap; } }
