@@ -606,3 +606,9 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
   mask-composite: intersect;
   filter: brightness(1.06); /* lifts an off-white decode to pure white; the dark phone barely changes */
 }
+
+/* How-to page (12 Dec 2026). */
+.how-to .toc { margin: 0 0 1.6em; line-height: 1.9; }
+.how-to h4 { scroll-margin-top: 90px; }
+.how-to .how-get { margin-top: 2em; }
+.app-how { margin: 22px 0 0; }
