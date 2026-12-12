@@ -604,4 +604,5 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
   mask-composite: intersect;
+  filter: brightness(1.06); /* lifts an off-white decode to pure white; the dark phone barely changes */
 }
