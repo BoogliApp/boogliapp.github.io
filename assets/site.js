@@ -182,6 +182,20 @@
     function money(cents) { return '$' + (cents / 100).toFixed(2); }
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+    // Quantity stepper (− 1 +) used on product pages and in the cart. onChange gets the new number.
+    function stepper(value, max, label, onChange) {
+      var box = el('div', 'stepper'), minus = el('button', 'st-btn', '−'), plus = el('button', 'st-btn', '+'), num = el('output', 'st-num', String(value));
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+      minus.type = plus.type = 'button'; minus.setAttribute('aria-label', 'One fewer'); plus.setAttribute('aria-label', 'One more');
+      num.setAttribute('aria-live', 'polite');
+      function set(v) { value = Math.max(1, Math.min(max, v)); num.textContent = value; minus.disabled = value <= 1; plus.disabled = value >= max; }
+      minus.addEventListener('click', function () { set(value - 1); onChange && onChange(value); });
+      plus.addEventListener('click', function () { set(value + 1); onChange && onChange(value); });
+      set(value); box.appendChild(minus); box.appendChild(num); box.appendChild(plus);
+      box.get = function () { return value; };
+      return box;
+    }
+
     // Header link: shown once something is in the cart, and always on store and cart pages.
     var link = null, top = document.querySelector('header.top');
     if (top) {
@@ -205,17 +219,15 @@
       var item = form.dataset.item, buy = form.parentNode.querySelector('a.btn.buy');
       if (!ITEMS[item] || !buy) return;
       form.hidden = true; form.classList.add('replaced'); buy.hidden = true; buy.style.display = 'none';
-      var wrap = el('div', 'add-row'), lab = el('label', 'qty-label', 'Quantity'), sel = el('select', 'qty'), add = el('button', 'btn primary add', 'Add to cart');
-      var msg = el('p', 'added'); msg.setAttribute('role', 'status'); add.type = 'button'; sel.id = 'qty-' + item; lab.htmlFor = sel.id;
-      for (var i = 1; i <= MAX; i++) { var o = el('option', null, String(i)); o.value = i; sel.appendChild(o); }
-      var q = el('div', 'qty-box'); q.appendChild(lab); q.appendChild(sel);
-      wrap.appendChild(q); wrap.appendChild(add);
+      var wrap = el('div', 'add-row'), sel = stepper(1, MAX, 'Quantity of ' + ITEMS[item].name), add = el('button', 'btn primary add', 'Add to cart');
+      var msg = el('p', 'added'); msg.setAttribute('role', 'status'); add.type = 'button';
+      wrap.appendChild(sel); wrap.appendChild(add);
       buy.parentNode.insertBefore(wrap, buy); buy.parentNode.insertBefore(msg, buy);
       var note = buy.parentNode.querySelector('.buy-note');
       if (note) note.textContent = ITEMS[item].preorder ? 'Preorder: charged at checkout, ships January 2, 2027. Postage to your ZIP is shown in your cart.'
                                                    : 'Postage to your ZIP is shown in your cart. Secure checkout by Stripe. Ships within the United States.';
       add.addEventListener('click', function () {
-        var c = read(), have = c[item] || 0, want = parseInt(sel.value, 10) || 1, n = Math.min(MAX, have + want);
+        var c = read(), have = c[item] || 0, want = sel.get(), n = Math.min(MAX, have + want);
         msg.textContent = '';
         if (have >= MAX) { msg.appendChild(document.createTextNode('You already have ' + MAX + ' ' + ITEMS[item].name + ' in your cart, the most for one order. ')); }
         else {
@@ -242,9 +254,7 @@
         var it = ITEMS[k], n = c[k], row = el('li', 'cart-row');
         var img = el('img'); img.src = root + it.img; img.alt = ''; img.width = 96; img.height = 96;
         var info = el('div'), nm = el('a', 'nm', it.full); nm.href = root + it.url; info.appendChild(nm); info.appendChild(el('span', 'note', it.note));
-        var qty = el('div'), sel = el('select'); sel.setAttribute('aria-label', 'Quantity of ' + it.name);
-        for (var i = 1; i <= MAX; i++) { var o = el('option', null, String(i)); o.value = i; if (i === n) o.selected = true; sel.appendChild(o); }
-        sel.addEventListener('change', function () { var c2 = read(); c2[k] = parseInt(sel.value, 10); write(c2); quoted = null; draw(); });
+        var qty = el('div', 'qty-cell'), sel = stepper(n, MAX, 'Quantity of ' + it.name, function (v) { var c2 = read(); c2[k] = v; write(c2); quoted = null; draw(); });
         var rm = el('button', 'rm', 'Remove'); rm.type = 'button';
         rm.addEventListener('click', function () { var c2 = read(); delete c2[k]; write(c2); quoted = null; draw(); });
         qty.appendChild(sel); qty.appendChild(rm);

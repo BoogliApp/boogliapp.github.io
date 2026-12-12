@@ -533,3 +533,16 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .added .btn.go-cart { display: flex; justify-content: center; margin-top: 10px; }
 .added:empty { display: none; }
 .add-row .btn.add, .qty-box select { height: 56px; min-height: 0; box-sizing: border-box; padding-top: 0; padding-bottom: 0; }
+
+/* Quantity stepper (12 Dec 2026): − n + in one bordered box, the same height as the button beside it. */
+.stepper { display: inline-flex; align-items: stretch; border: 1px solid currentColor; height: 56px; box-sizing: border-box; flex: none; }
+.stepper .st-btn { width: 46px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.35rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.stepper .st-btn:hover:not(:disabled) { background: rgba(0,0,0,.06); }
+.stepper .st-btn:disabled { opacity: .3; cursor: default; }
+.stepper .st-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.stepper .st-num { min-width: 2.2rem; display: grid; place-items: center; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.add-row { align-items: stretch; }
+.cart-row .stepper { height: 42px; }
+.cart-row .stepper .st-btn { width: 38px; font-size: 1.15rem; }
+.cart-row .stepper .st-num { min-width: 1.8rem; }
+.qty-cell { display: grid; justify-items: center; }
