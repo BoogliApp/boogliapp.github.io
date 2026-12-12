@@ -592,3 +592,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .app-in p { margin: 0 auto 26px; font-size: var(--large); }
 .app-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .app-row .btn { min-width: 15rem; justify-content: center; }
+
+/* Render notes for Grumble (12 Dec 2026): his photos are 3D renders until a finished piece is photographed. */
+.shot-note { margin: 10px 0 0; font-size: .82rem; line-height: 1.4; color: #777; }
+.shop-grid .tile-note { margin: 2px 0 0; font-size: .8rem; color: #777; }
