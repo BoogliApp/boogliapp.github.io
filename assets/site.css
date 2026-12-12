@@ -581,3 +581,5 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .cp-keep { border: 0; background: none; text-decoration: underline; cursor: pointer; font: inherit; padding: 10px; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .cart-panel .cp-box, .cart-panel .cp-back { transition: none; } }
 .panel-open, .panel-open body { overflow: hidden; }
+.cp-box > * { flex-shrink: 0; }
+@media (max-height: 520px) { .cart-panel .cp-box { gap: 10px; padding-top: 14px; } .cp-list img { width: 52px; height: 52px; } .cp-box .btn { height: 46px; } }
