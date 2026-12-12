@@ -583,3 +583,12 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .panel-open, .panel-open body { overflow: hidden; }
 .cp-box > * { flex-shrink: 0; }
 @media (max-height: 520px) { .cart-panel .cp-box { gap: 10px; padding-top: 14px; } .cp-list img { width: 52px; height: 52px; } .cp-box .btn { height: 46px; } }
+
+/* App page in the site layout (12 Dec 2026). */
+.sec.app-page { min-height: 0; }
+.sec.app-page > .wrap { padding: 9vmax var(--pad); }
+.app-in { max-width: 40rem; margin: 0 auto; text-align: center; }
+.app-in h1 { margin: 0 0 18px; }
+.app-in p { margin: 0 auto 26px; font-size: var(--large); }
+.app-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.app-row .btn { min-width: 15rem; justify-content: center; }
