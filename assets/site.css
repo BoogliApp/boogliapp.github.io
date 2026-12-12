@@ -524,3 +524,4 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
   .cart-row .amt { grid-column: 2 / -1; text-align: left; }
   .cart-sum { max-width: none; }
 }
+.txt.cart-page ul.cart-rows { padding-left: 0; margin-left: 0; } .txt.cart-page ul.cart-rows li { margin: 0; }
