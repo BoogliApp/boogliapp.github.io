@@ -340,7 +340,7 @@
       var setBar = function (t) { bar.querySelector('.cb-total').textContent = 'Total ' + t; };
       setBar(money(sub));
       var oldShow = show; show = function (d) { oldShow(d); setBar(money(sub + d.cents)); };
-      if (window.IntersectionObserver) { if (box._io) box._io.disconnect(); box._io = new IntersectionObserver(function (en) { bar.classList.toggle('show', !en[0].isIntersecting); }); box._io.observe(go); }
+      if (window.IntersectionObserver) { if (box._io) box._io.disconnect(); box._io = new IntersectionObserver(function (en) { bar.classList.toggle('show', !en[0].isIntersecting && go.isConnected && count(read()) > 0); }); box._io.observe(go); }
       quote();
     }
     draw();
