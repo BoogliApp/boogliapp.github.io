@@ -165,6 +165,127 @@
     });
   });
 
+  // Shopping cart (12 Dec 2026): kept in this browser (localStorage). Product pages get "Add to cart", the header
+  // gets a cart link, /cart/ lists the monsters, quotes postage for a ZIP (one package per monster) and opens Stripe's
+  // checkout for the whole cart through the shop helper. Up to 3 of each; preorders ship on their own date.
+  (function () {
+    var KEY = 'boogli-cart', MAX = 3, script = document.querySelector('script[src*="assets/site.js"]');
+    if (!script || !window.localStorage || !window.fetch) return;
+    var root = script.getAttribute('src').replace(/assets\/site\.js.*$/, '');
+    var ITEMS = {
+      sludge: { name: 'Sludge', full: 'Sludge Monster Phone Stand', cents: 3999, img: 'assets/sludge-cutout.webp', url: 'store/p/sludge/', note: 'Ships now' },
+      grumble: { name: 'Grumble', full: 'Grumble Monster Phone Stand', cents: 3999, img: 'assets/grumble-cutout.webp', url: 'store/p/grumble/', note: 'Preorder · ships January 2, 2027', preorder: true }
+    };
+    function read() { try { var c = JSON.parse(localStorage.getItem(KEY) || '{}'); var o = {}; Object.keys(ITEMS).forEach(function (k) { var n = Math.min(MAX, Math.max(0, parseInt(c[k], 10) || 0)); if (n) o[k] = n; }); return o; } catch (e) { return {}; } }
+    function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} badge(); }
+    function count(c) { return Object.keys(c).reduce(function (s, k) { return s + c[k]; }, 0); }
+    function money(cents) { return '$' + (cents / 100).toFixed(2); }
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+    // Header link: shown once something is in the cart, and always on store and cart pages.
+    var link = null, top = document.querySelector('header.top');
+    if (top) {
+      link = el('a', 'cart-link'); link.href = root + 'cart/';
+      link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Cart</span> <b><span>0</span></b>';
+      var social = top.querySelector('.social'); top.insertBefore(link, social || null);
+    }
+    var always = /\/(store|cart)\//.test(location.pathname);
+    function badge() {
+      if (!link) return;
+      var n = count(read());
+      link.querySelector('b span').textContent = n;
+      link.setAttribute('aria-label', 'Cart, ' + n + (n === 1 ? ' item' : ' items'));
+      link.classList.toggle('on', n > 0 || always);
+    }
+    badge();
+
+    // Product pages: "Add to cart" under Buy now / Preorder now.
+    document.querySelectorAll('form.ship[data-item]').forEach(function (form) {
+      var item = form.dataset.item, buy = form.parentNode.querySelector('a.btn.buy');
+      if (!ITEMS[item] || !buy) return;
+      var add = el('button', 'btn add', 'Add to cart'), msg = el('p', 'added'); add.type = 'button'; msg.setAttribute('role', 'status');
+      var note = buy.parentNode.querySelector('.buy-note');
+      buy.parentNode.insertBefore(add, note || buy.nextSibling); buy.parentNode.insertBefore(msg, note || add.nextSibling);
+      add.addEventListener('click', function () {
+        var c = read(), n = c[item] || 0;
+        if (n >= MAX) { msg.textContent = 'You have the most we can send in one order (' + MAX + ').'; return; }
+        c[item] = n + 1; write(c);
+        msg.innerHTML = ''; msg.appendChild(document.createTextNode(ITEMS[item].name + ' is in your cart (' + c[item] + '). '));
+        var a = el('a', null, 'View cart'); a.href = root + 'cart/'; msg.appendChild(a);
+      });
+    });
+
+    // Cart page.
+    var box = document.getElementById('cart');
+    if (!box) return;
+    var api = box.dataset.shop, quoted = null, zipValue = '';
+    try { zipValue = localStorage.getItem(KEY + '-zip') || ''; } catch (e) {}
+    function draw() {
+      var c = read(), keys = Object.keys(c);
+      box.textContent = '';
+      if (!keys.length) {
+        var p = el('p', 'cart-empty', 'Your cart is empty. '); var a = el('a', null, 'Meet the monsters'); a.href = root + 'store/'; p.appendChild(a); box.appendChild(p); return;
+      }
+      var list = el('ul', 'cart-rows'), sub = 0;
+      keys.forEach(function (k) {
+        var it = ITEMS[k], n = c[k], row = el('li', 'cart-row');
+        var img = el('img'); img.src = root + it.img; img.alt = ''; img.width = 96; img.height = 96;
+        var info = el('div'), nm = el('a', 'nm', it.full); nm.href = root + it.url; info.appendChild(nm); info.appendChild(el('span', 'note', it.note));
+        var qty = el('div'), sel = el('select'); sel.setAttribute('aria-label', 'Quantity of ' + it.name);
+        for (var i = 1; i <= MAX; i++) { var o = el('option', null, String(i)); o.value = i; if (i === n) o.selected = true; sel.appendChild(o); }
+        sel.addEventListener('change', function () { var c2 = read(); c2[k] = parseInt(sel.value, 10); write(c2); quoted = null; draw(); });
+        var rm = el('button', 'rm', 'Remove'); rm.type = 'button';
+        rm.addEventListener('click', function () { var c2 = read(); delete c2[k]; write(c2); quoted = null; draw(); });
+        qty.appendChild(sel); qty.appendChild(rm);
+        sub += it.cents * n;
+        row.appendChild(img); row.appendChild(info); row.appendChild(qty); row.appendChild(el('div', 'amt', money(it.cents * n)));
+        list.appendChild(row);
+      });
+      box.appendChild(list);
+      var sum = el('div', 'cart-sum');
+      var pre = keys.filter(function (k) { return ITEMS[k].preorder; }), now = keys.filter(function (k) { return !ITEMS[k].preorder; });
+      if (pre.length && now.length) sum.appendChild(el('p', 'cart-split', 'Your order ships in two parts: ' + now.map(function (k) { return ITEMS[k].name; }).join(' and ') +
+        ' ships now, and ' + pre.map(function (k) { return ITEMS[k].name; }).join(' and ') + ' ships January 2, 2027. Each monster comes in its own box, and postage covers each box.'));
+      var form = el('form', 'ship cart-ship'); form.noValidate = true;
+      form.innerHTML = '<label for="cart-zip">Shipping: enter your ZIP code</label><div class="ship-row"><input id="cart-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code"><button class="btn" type="submit">Get shipping</button></div><p class="ship-out" role="status"></p>';
+      var zip = form.querySelector('input'), out = form.querySelector('.ship-out'); zip.value = zipValue;
+      function say(t, bad) { out.textContent = t; out.classList.toggle('bad', !!bad); }
+      var dl = el('dl'); dl.innerHTML = '<dt>Subtotal</dt><dd>' + money(sub) + '</dd><dt>Shipping</dt><dd class="sh">Enter your ZIP</dd><dt class="total">Total</dt><dd class="total tt">' + money(sub) + '</dd>';
+      var go = el('button', 'btn primary checkout', 'Checkout'); go.type = 'button';
+      sum.appendChild(form); sum.appendChild(dl); sum.appendChild(go);
+      sum.appendChild(el('p', 'buy-note', 'Secure checkout by Stripe. Ships within the United States.'));
+      box.appendChild(sum);
+      var itemsParam = keys.map(function (k) { return k + ':' + c[k]; }).join(',');
+      function show(d) { dl.querySelector('.sh').textContent = money(d.cents); dl.querySelector('.tt').textContent = money(sub + d.cents); }
+      function quote() {
+        var z = zip.value.trim();
+        if (!/^[0-9]{5}$/.test(z)) { say('Enter a 5-digit US ZIP code.', true); zip.focus(); return Promise.resolve(null); }
+        if (quoted && quoted.zip === z && quoted.items === itemsParam) return Promise.resolve(quoted);
+        say('Checking postage…');
+        return fetch(api + '/rate?zip=' + z + '&items=' + encodeURIComponent(itemsParam)).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d || !d.cents) { say((d && d.error) || 'Could not get shipping. Please try again.', true); return null; }
+          d.items = itemsParam; quoted = d; zipValue = z; try { localStorage.setItem(KEY + '-zip', z); } catch (e) {}
+          say('USPS Ground Advantage to ' + d.zip + (d.packages > 1 ? ', ' + d.packages + ' packages' : '') + ': ' + money(d.cents)); show(d); return d;
+        }).catch(function () { say('Could not get shipping just now. Please try again.', true); return null; });
+      }
+      zip.addEventListener('input', function () { quoted = null; });
+      form.addEventListener('submit', function (e) { e.preventDefault(); quote(); });
+      go.addEventListener('click', function () {
+        if (!zip.value.trim()) { say('Enter your ZIP code to see shipping.', true); zip.focus(); return; }
+        go.setAttribute('aria-busy', 'true'); go.disabled = true;
+        quote().then(function (d) {
+          if (!d) { go.disabled = false; go.removeAttribute('aria-busy'); return; }
+          var items = {}; keys.forEach(function (k) { items[k] = c[k]; });
+          return fetch(api + '/checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ zip: d.zip, items: items }) })
+            .then(function (r) { return r.json(); }).then(function (r) { if (r && r.url) { location.href = r.url; return; } throw new Error((r && r.error) || 'no checkout'); });
+        }).catch(function (e) { go.disabled = false; go.removeAttribute('aria-busy'); say('Checkout hit a snag. Please try again, or email hello@boogli.com.', true); });
+      });
+      if (zipValue) quote();
+    }
+    draw();
+    window.addEventListener('storage', function (e) { if (e.key === KEY) { quoted = null; draw(); badge(); } });
+  })();
+
   // App buttons open a page with both stores; a phone goes straight to its own store.
   (function () {
     var ua = navigator.userAgent, key = /Android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : '');
