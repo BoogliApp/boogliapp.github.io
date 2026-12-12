@@ -294,6 +294,7 @@
       var c = read(), keys = Object.keys(c);
       box.textContent = '';
       if (!keys.length) {
+        if (box._io) { box._io.disconnect(); box._io = null; }
         var oldBar = document.querySelector('.cart-bar'); if (oldBar) oldBar.classList.remove('show');
         var p = el('p', 'cart-empty', 'Your cart is empty. '); var a = el('a', null, 'Meet the monsters'); a.href = root + 'store/'; p.appendChild(a); box.appendChild(p); return;
       }
