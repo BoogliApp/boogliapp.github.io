@@ -174,7 +174,7 @@
     var root = script.getAttribute('src').replace(/assets\/site\.js.*$/, '');
     var ITEMS = {
       sludge: { name: 'Sludge', full: 'Sludge Monster Phone Stand', cents: 3999, img: 'assets/sludge-cutout.webp', url: 'store/p/sludge/', note: 'Ships now' },
-      grumble: { name: 'Grumble', full: 'Grumble Monster Phone Stand', cents: 3999, img: 'assets/grumble-cutout.webp', url: 'store/p/grumble/', note: 'Preorder · ships January 2, 2027', preorder: true }
+      grumble: { name: 'Grumble', full: 'Grumble Monster Phone Stand', cents: 3999, img: 'assets/grumble-cutout.webp', url: 'store/p/grumble/', note: 'Preorder · ships in early February 2027', preorder: true }
     };
     function read() { try { var c = JSON.parse(localStorage.getItem(KEY) || '{}'); var o = {}; Object.keys(ITEMS).forEach(function (k) { var n = Math.min(MAX, Math.max(0, parseInt(c[k], 10) || 0)); if (n) o[k] = n; }); return o; } catch (e) { return {}; } }
     function write(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} badge(); }
@@ -267,7 +267,7 @@
       wrap.appendChild(sel); wrap.appendChild(add);
       buy.parentNode.insertBefore(wrap, buy); buy.parentNode.insertBefore(msg, buy);
       var note = buy.parentNode.querySelector('.buy-note');
-      if (note) note.textContent = ITEMS[item].preorder ? 'Preorder: charged at checkout, ships January 2, 2027. Flat-rate shipping: $9.99 for one, $14.99 for two, $19.99 for three.'
+      if (note) note.textContent = ITEMS[item].preorder ? 'Preorder: charged at checkout, ships in early February 2027. Flat-rate shipping: $9.99 for one, $14.99 for two, $19.99 for three.'
                                                    : 'Flat-rate shipping: $9.99 for one, $14.99 for two, $19.99 for three. Secure checkout by Stripe.';
       add.addEventListener('click', function () {
         var c = read(), have = c[item] || 0, want = sel.get(), n = Math.min(MAX, have + want);
@@ -315,7 +315,7 @@
       var sum = el('div', 'cart-sum');
       var pre = keys.filter(function (k) { return ITEMS[k].preorder; }), now = keys.filter(function (k) { return !ITEMS[k].preorder; });
       if (pre.length && now.length) sum.appendChild(el('p', 'cart-split', 'Your order ships in two parts: ' + now.map(function (k) { return ITEMS[k].name; }).join(' and ') +
-        ' ships now, and ' + pre.map(function (k) { return ITEMS[k].name; }).join(' and ') + ' ships January 2, 2027. Shipping is charged for each shipment.'));
+        ' ships now, and ' + pre.map(function (k) { return ITEMS[k].name; }).join(' and ') + ' ships in early February 2027. Shipping is charged for each shipment.'));
       var out = el('p', 'ship-out cart-ship'); out.setAttribute('role', 'status');
       function say(t, bad) { out.textContent = t; out.classList.toggle('bad', !!bad); }
       var dl = el('dl'); dl.innerHTML = '<dt>Subtotal</dt><dd>' + money(sub) + '</dd><dt>Shipping</dt><dd class="sh">…</dd><dt class="total">Total</dt><dd class="total tt">' + money(sub) + '</dd>';
