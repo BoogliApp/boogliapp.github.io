@@ -232,7 +232,10 @@
         if (have >= MAX) { msg.appendChild(document.createTextNode('You already have ' + MAX + ' ' + ITEMS[item].name + ' in your cart, the most for one order. ')); }
         else {
           c[item] = n; write(c);
-          msg.appendChild(document.createTextNode((n - have) + ' ' + ITEMS[item].name + ' added' + (n < have + want ? ' (' + MAX + ' is the most per order)' : '') + '. '));
+          // The button itself confirms for a moment, then goes back to "Add to cart".
+          add.textContent = '\u2713 Added to cart'; add.classList.add('done'); add.disabled = true;
+          clearTimeout(add._t); add._t = setTimeout(function () { add.textContent = 'Add to cart'; add.classList.remove('done'); add.disabled = false; }, 1800);
+          if (n < have + want) msg.appendChild(document.createTextNode(MAX + ' is the most per order. '));
         }
         var a = el('a', 'btn go-cart', 'View cart and check out'); a.href = root + 'cart/'; msg.appendChild(a);
       });

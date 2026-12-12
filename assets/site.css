@@ -546,3 +546,6 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .cart-row .stepper .st-btn { width: 38px; font-size: 1.15rem; }
 .cart-row .stepper .st-num { min-width: 1.8rem; }
 .qty-cell { display: grid; justify-items: center; }
+
+/* Add to cart confirms on the button for a moment (12 Dec 2026). */
+.add-row .btn.add.done, .add-row .btn.add.done:disabled { opacity: 1; cursor: default; }
