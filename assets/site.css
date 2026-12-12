@@ -612,3 +612,13 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .how-to h4 { scroll-margin-top: 90px; }
 .how-to .how-get { margin-top: 2em; }
 .app-how { margin: 22px 0 0; }
+
+/* How-to page centered like the making-of article (12 Dec 2026): one 42rem column, centered title, intro and topics. */
+.how-to .txt { max-width: 42rem; margin: 0 auto; }
+.how-to .txt > h2 { text-align: center; }
+.how-to .txt > h2 + p { text-align: center; font-size: var(--large); line-height: 1.6; }
+.how-to .toc { text-align: center; }
+.how-to .txt p { font-size: 1.125rem; line-height: 1.7; }
+.how-to .txt > h2 + p { font-size: var(--large); }
+.how-to h4 { margin-top: 2.6rem; }
+.how-to .how-get { text-align: center; }
