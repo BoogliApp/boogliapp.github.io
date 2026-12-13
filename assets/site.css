@@ -766,3 +766,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .mk-after .mk-ch:last-of-type p { color: #e8e8e8; }
 .mk-v2 .ht-hero { padding-bottom: 3vw; }
 @media (max-width: 640px) { .mk-cards .mk-ch { padding: 1.4rem 1.2rem 1rem; } }
+
+/* Making-of: early videos one per row (13 Dec 2026) */
+.mk-grid.mk-vids-one { display: grid; grid-template-columns: 1fr !important; gap: 1.6rem; }
+.mk-grid.mk-vids-one figure { grid-column: auto !important; }
