@@ -753,3 +753,16 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .4rem 0 1.4rem; }
 .ht-shots figure { margin: 0; } .ht-shots img { width: 100%; height: auto; display: block; border-radius: 16px; }
 .ht-shots figcaption { font-size: .85rem; color: #666; padding-top: 6px; line-height: 1.4; }
+
+/* Making-of, second pass (13 Dec 2026): the how-to's colors and cards. */
+.mk-cards .ht-col.mk { max-width: 52rem; }
+.mk-cards .mk-ch { background: #fff; border-radius: 20px; padding: 2rem 2rem 1.4rem; margin: 0 0 1.4rem !important; border-bottom: 0 !important; }
+.mk-cards .mk-ch:last-of-type { padding-bottom: 1.4rem !important; }
+.mk-v2 .mk-ch h2 { font-size: var(--h3); }
+.mk-v2 .mk .mk-line { background: var(--ht-soft); border-radius: 14px; padding: 1.1rem 1.3rem; font-size: var(--h4); text-align: center; margin: 1.6rem 0; }
+.mk-cards .mk .mk-line { background: #f6f4ef; }
+.mk-after .mk-ch:last-of-type { background: #000; color: #fff; border-radius: 22px; padding: 2.2rem 2rem 1.2rem !important; margin-top: 1rem; }
+.mk-after .mk-ch:last-of-type h2, .mk-after .mk-ch:last-of-type p { color: #fff; }
+.mk-after .mk-ch:last-of-type p { color: #e8e8e8; }
+.mk-v2 .ht-hero { padding-bottom: 3vw; }
+@media (max-width: 640px) { .mk-cards .mk-ch { padding: 1.4rem 1.2rem 1rem; } }
