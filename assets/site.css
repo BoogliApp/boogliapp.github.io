@@ -748,3 +748,8 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .mk-band { padding: 0; }
 .mk-band .mk-feature.scene { margin: 0 0 0 calc(50% - 50vw); scroll-margin-top: 0; }
 .mk-v2 .ht-end h2 { font-size: var(--h2); }
+
+/* How-to: TV step screenshots side by side (13 Dec 2026) */
+.ht-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .4rem 0 1.4rem; }
+.ht-shots figure { margin: 0; } .ht-shots img { width: 100%; height: auto; display: block; border-radius: 16px; }
+.ht-shots figcaption { font-size: .85rem; color: #666; padding-top: 6px; line-height: 1.4; }
