@@ -734,3 +734,17 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 
 /* How-to: numbered TV steps (13 Dec 2026) */
 .ht-steps-list { margin: .4rem 0 1.2rem; padding-left: 1.4rem; } .ht-steps-list li { margin: 0 0 .55rem; line-height: 1.6; font-size: 1.08rem; }
+
+/* Making-of article in the how-to style (13 Dec 2026). Reuses .ht-* and the existing .mk article styles. */
+.mk-v2 .ht-eyebrow a { text-decoration: none; }
+.mk-v2 .ht-hero h1 { font-size: min(var(--h1), 3.6rem); }
+.mk-hero-fig { margin: 0; }
+.mk-hero-fig img { width: 100%; height: auto; display: block; }
+.mk-hero-fig figcaption { font-size: .82rem; color: #777; padding-top: 8px; text-align: center; }
+.mk-v2 .ht-col.mk { max-width: 46rem; }
+.mk-v2 .mk-ch h2 { margin-top: 0; }
+.mk-v2 .mk-ch { scroll-margin-top: 90px; }
+.mk-v2 .mk-ch:first-child { padding-top: 0; }
+.mk-band { padding: 0; }
+.mk-band .mk-feature.scene { margin: 0 0 0 calc(50% - 50vw); scroll-margin-top: 0; }
+.mk-v2 .ht-end h2 { font-size: var(--h2); }
