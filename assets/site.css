@@ -731,3 +731,6 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht .ht-item:last-of-type { margin-bottom: 0; padding-bottom: 0; }
 .ht-help { padding-top: 2.6rem; border-top: 1px solid var(--ht-line); }
 .ht-sec:has(#demo) { padding-bottom: 2.6rem; }
+
+/* How-to: numbered TV steps (13 Dec 2026) */
+.ht-steps-list { margin: .4rem 0 1.2rem; padding-left: 1.4rem; } .ht-steps-list li { margin: 0 0 .55rem; line-height: 1.6; font-size: 1.08rem; }
