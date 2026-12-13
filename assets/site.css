@@ -796,3 +796,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 /* Accessibility pass (13 Dec 2026): small grey text dark enough for 4.5:1 contrast on white and sand. */
 figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-cast-tag { color: #616161 !important; }
 .ht-eyebrow, .ht-toc-title, .ht-part, .ht-plat { color: #5c5c5c !important; }
+
+/* Making-of: stacked pictures (13 Dec 2026) */
+.mk-grid.mk-stack { grid-template-columns: 1fr !important; }
+.mk-grid.mk-stack figure { grid-column: auto !important; }
