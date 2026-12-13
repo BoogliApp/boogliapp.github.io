@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Poppins:wght@400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1213w">
+<link rel="stylesheet" href="assets/site.css?v=1213x">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
@@ -40,9 +40,58 @@
     <p class="hm-credit">“Fondue” by SonReal, shared with the artist’s permission.</p>
   </div>
   <div class="hm-real-video">
+<div class="hm-scene">
+<svg class="hm-scene-art" viewBox="0 0 800 760" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="hm-sketch" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<g filter="url(#hm-sketch)" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- wall picture and floor -->
+  <path d="M70 70 L 170 70 L 170 150 L 70 150 Z M84 136 C 104 104, 126 120, 156 86" stroke-width="1.8"/>
+  <path d="M640 96 C 652 86, 670 86, 680 98 M630 112 C 650 98, 676 98, 690 114" stroke-width="1.6"/>
+  <path d="M20 740 C 260 734, 540 744, 780 736"/>
+  <!-- sofa behind -->
+  <path d="M60 520 C 60 470, 100 462, 140 470 L 660 470 C 700 462, 740 470, 740 520 L 740 700 L 60 700 Z" fill="#fff"/>
+  <path d="M60 600 L 740 600" stroke-width="1.8"/>
+  <path d="M90 700 L 92 730 M710 700 L 708 730"/>
+  <!-- body -->
+  <path d="M230 720 C 226 650, 262 610, 330 600 L 470 600 C 538 610, 574 650, 570 720 Z" fill="#fff"/>
+  <path d="M378 556 L 376 600 M422 556 L 424 600"/>
+  <path d="M352 600 C 380 624, 420 624, 448 600" stroke-width="1.8"/>
+  <!-- head (mostly hidden by the phone) -->
+  <path d="M282 250 C 280 122, 330 70, 400 70 C 470 70, 520 122, 518 250" fill="#fff"/>
+  <path d="M300 138 C 318 92, 352 80, 372 92 C 386 70, 424 68, 440 88 C 462 78, 494 98, 502 132" stroke-width="2.2"/>
+  <path d="M330 112 c 10 -12 22 -14 30 -6 M418 102 c 12 -10 26 -8 32 4" stroke-width="1.8"/>
+  <!-- happy closed eyes -->
+  <path d="M340 170 C 350 158, 366 158, 376 170 M424 170 C 434 158, 450 158, 460 170" stroke-width="3"/>
+  <!-- arms up to the phone -->
+  <path d="M256 690 C 196 640, 140 570, 132 480" />
+  <path d="M544 690 C 604 640, 660 570, 668 480" />
+  <!-- music notes -->
+  <path d="M720 190 L 720 162 L 736 158 L 736 184 M716 191 a 4 3 0 1 0 8 0 a 4 3 0 1 0 -8 0 M732 185 a 4 3 0 1 0 8 0 a 4 3 0 1 0 -8 0" stroke-width="1.8"/>
+  <path d="M745 280 L 745 258 M741 281 a 4 3 0 1 0 8 0 a 4 3 0 1 0 -8 0 M745 258 C 753 262, 755 268, 753 274" stroke-width="1.8"/>
+  <path d="M50 230 L 50 208 L 64 204 L 64 226 M46 231 a 4 3 0 1 0 8 0 a 4 3 0 1 0 -8 0 M60 227 a 4 3 0 1 0 8 0 a 4 3 0 1 0 -8 0" stroke-width="1.6"/>
+</g>
+<!-- the phone, held sideways in front of the mouth -->
+<rect x="110" y="200" width="580" height="356" rx="46" fill="#111"/>
+<rect x="134" y="224" width="532" height="299" rx="20" fill="#f2bf93"/>
+<g filter="url(#hm-sketch)" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="#fff">
+  <!-- hands gripping the phone's ends (they stay on the frame, off the screen) -->
+  <path d="M130 478 C 100 476, 80 446, 82 404 C 84 360, 100 332, 120 330 C 130 330, 134 346, 132 360 L 132 470 Z"/>
+  <path d="M90 380 C 100 376, 114 378, 124 384 M88 414 C 100 410, 114 412, 124 418" fill="none" stroke-width="1.8"/>
+  <path d="M670 478 C 700 476, 720 446, 718 404 C 716 360, 700 332, 680 330 C 670 330, 666 346, 668 360 L 668 470 Z"/>
+  <path d="M710 380 C 700 376, 686 378, 676 384 M712 414 C 700 410, 686 412, 676 418" fill="none" stroke-width="1.8"/>
+</g>
+</svg>
+<div class="hm-scene-screen">
     <video controls playsinline preload="none" poster="assets/video/melvin-fondue-poster.jpg" width="1280" height="720" aria-label="Melvin, a Boogli character with braces, singing Fondue by SonReal in the Boogli app">
       <source src="assets/video/melvin-fondue.mp4" type="video/mp4">
     </video>
+</div>
+</div>
   </div>
 </div></section>
 </main>
