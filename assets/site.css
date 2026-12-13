@@ -928,5 +928,5 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 }
 
 /* Santa set (through 26 Dec 2026) */
-.hm-worker.is-santa { background: #3a3a3c; }
-.hm-worker.is-santa .hm-worker-phone { left: 49.4% !important; top: 10% !important; width: 46% !important; }
+@media (min-width: 701px) { .hm-worker.is-santa { background: #3a3a3c; } }
+@media (min-width: 701px) { .hm-worker.is-santa .hm-worker-phone { left: 49.4% !important; top: 10% !important; width: 46% !important; } }
