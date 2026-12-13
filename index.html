@@ -36,7 +36,7 @@
     <source media="(max-width: 700px)" srcset="assets/img/melvin-worker-phone.jpg?v=2">
     <img class="hm-worker-photo" src="assets/img/melvin-worker-wide.jpg?v=2" width="2400" height="1080" alt="A bearded man in a flannel shirt, his mouth covered by a phone where Melvin from the Boogli app sings" loading="lazy">
   </picture>
-  <script>if(document.documentElement.getAttribute('data-set')==='witch'){var pic=document.currentScript.previousElementSibling,src=pic.querySelector('source'),im=pic.querySelector('img');src.srcset='assets/img/melvin-witch-phone.jpg?v=2';im.src='assets/img/melvin-witch-wide.jpg?v=2';im.width=1536;im.height=691;im.alt='A witch with green skin and long black hair, her mouth covered by a phone where Melvin from the Boogli app sings';pic.parentNode.classList.add('is-witch');}else if(document.documentElement.getAttribute('data-set')==='santa'){var pic2=document.currentScript.previousElementSibling,src2=pic2.querySelector('source'),im2=pic2.querySelector('img');src2.srcset='assets/img/melvin-santa-wide.jpg?v=1';im2.src='assets/img/melvin-santa-wide.jpg?v=1';im2.width=1536;im2.height=691;im2.alt='Santa\'s big white beard, his mouth covered by a phone where Melvin from the Boogli app sings';pic2.parentNode.classList.add('is-santa');var sec=pic2.parentNode,v=sec.querySelector('video'),src3=v.querySelector('source');src3.src='assets/video/santa-sings.mp4';v.poster='assets/video/santa-sings-poster.jpg';v.setAttribute('aria-label','Santa, a Boogli character, singing Jingle Bells in the Boogli app');v.load();var tag=sec.querySelector('.hm-worker-tag');if(tag)tag.innerHTML='<span aria-hidden="true">♪</span> “Jingle Bells” (public domain)';var pb=sec.querySelector('.hm-play');if(pb)pb.setAttribute('aria-label','Play Santa singing Jingle Bells, with sound');}</script>
+  <script>if(document.documentElement.getAttribute('data-set')==='witch'){var pic=document.currentScript.previousElementSibling,src=pic.querySelector('source'),im=pic.querySelector('img');src.srcset='assets/img/melvin-witch-phone.jpg?v=2';im.src='assets/img/melvin-witch-wide.jpg?v=2';im.width=1536;im.height=691;im.alt='A witch with green skin and long black hair, her mouth covered by a phone where Melvin from the Boogli app sings';pic.parentNode.classList.add('is-witch');}else if(document.documentElement.getAttribute('data-set')==='santa'){var pic2=document.currentScript.previousElementSibling,src2=pic2.querySelector('source'),im2=pic2.querySelector('img');src2.srcset='assets/img/melvin-santa-wide.jpg?v=1';im2.src='assets/img/melvin-santa-wide.jpg?v=1';im2.width=1536;im2.height=691;im2.alt='Santa\'s big white beard, his mouth covered by a phone where Melvin from the Boogli app sings';pic2.parentNode.classList.add('is-santa');}</script>
   <div class="hm-worker-phone">
     <video playsinline preload="none" poster="assets/video/melvin-fondue-poster.jpg" aria-label="Melvin, a Boogli character with braces, singing Fondue by SonReal in the Boogli app">
       <source src="assets/video/melvin-fondue.mp4" type="video/mp4">
@@ -49,6 +49,14 @@
 (function () {
   var box = document.querySelector('.hm-worker-phone'); if (!box) return;
   var v = box.querySelector('video'), b = box.querySelector('.hm-play');
+  if (document.documentElement.getAttribute('data-set') === 'santa') {
+    var src = v.querySelector('source'); src.src = 'assets/video/santa-sings.mp4';
+    v.poster = 'assets/video/santa-sings-poster.jpg';
+    v.setAttribute('aria-label', 'Santa, a Boogli character, singing Jingle Bells in the Boogli app'); v.load();
+    b.setAttribute('aria-label', 'Play Santa singing Jingle Bells, with sound');
+    var tag = document.querySelector('.hm-worker-tag');
+    if (tag) tag.innerHTML = '<span aria-hidden="true">\u266a</span> \u201cJingle Bells\u201d (public domain)';
+  }
   function play() { v.muted = false; v.play(); box.classList.add('is-playing'); }
   function pause() { v.pause(); box.classList.remove('is-playing'); }
   b.addEventListener('click', play);
