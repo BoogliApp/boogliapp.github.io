@@ -915,4 +915,4 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 
 /* witch v2 (more face): mouth mid-frame */
 .hm-worker.is-witch .hm-worker-phone { width: 36% !important; top: 13.5% !important; }
-@media (max-width: 700px) { .hm-worker.is-witch .hm-worker-phone { width: 54% !important; top: 13.5% !important; } }
+@media (max-width: 700px) { .hm-worker.is-witch .hm-worker-phone { width: 54% !important; top: 35% !important; } }
