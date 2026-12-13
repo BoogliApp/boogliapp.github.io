@@ -49,7 +49,7 @@
 (function () {
   var box = document.querySelector('.hm-worker-phone'); if (!box) return;
   var v = box.querySelector('video'), b = box.querySelector('.hm-play');
-  if (document.documentElement.getAttribute('data-set') === 'santa') {
+  if (false && document.documentElement.getAttribute('data-set') === 'santa') {   // Santa clip parked: synthesized audio, waiting for real music
     var src = v.querySelector('source'); src.src = 'assets/video/santa-sings.mp4';
     v.poster = 'assets/video/santa-sings-poster.jpg';
     v.setAttribute('aria-label', 'Santa, a Boogli character, singing Jingle Bells in the Boogli app'); v.load();
