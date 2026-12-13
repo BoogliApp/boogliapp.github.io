@@ -935,5 +935,5 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 @media (min-width: 701px) { .hm-worker.is-santa .hm-worker-phone { top: 3.5% !important; } }
 .hm-worker.is-santa .hm-worker-phone video { background: #d01f23; }
 
-/* Santa's video: show the whole mustache (his mouth sits higher in his clip) */
-.hm-worker.is-santa .hm-worker-phone video { object-position: 50% 30% !important; }
+/* Santa set's phone now plays Melvin's Fondue, framed like the others (Santa clip parked 13 Dec 2026) */
+@media (min-width: 701px) { .hm-worker.is-santa .hm-worker-phone { top: 10% !important; } }
