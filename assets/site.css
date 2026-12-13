@@ -726,3 +726,8 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 
 /* fix: menu icons must not take the picture width inside .ht-with-pic */
 .ht .ht-with-pic img.ht-icon, .ht img.ht-icon { width: 44px !important; height: 44px !important; margin: -6px .7rem 0 0 !important; display: inline-block !important; border-radius: 11px; }
+
+/* fix: no double gap after the last item of a section (13 Dec 2026) */
+.ht .ht-item:last-of-type { margin-bottom: 0; padding-bottom: 0; }
+.ht-help { padding-top: 2.6rem; border-top: 1px solid var(--ht-line); }
+.ht-sec:has(#demo) { padding-bottom: 2.6rem; }
