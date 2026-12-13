@@ -696,3 +696,14 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-end { text-align: center; padding-bottom: 7vw; }
 .ht-end .ht-ctas { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .ht summary::after { transition: none; } }
+
+/* How-to cast row: the app's own character drawings (13 Dec 2026). */
+.ht-cast { list-style: none; padding: 0; margin: 1.6rem 0 .6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1.2rem .9rem; }
+.ht-cast li { text-align: center; }
+.ht-cast img { width: 100%; height: auto; display: block; margin-bottom: .55rem; transition: transform .25s ease; }
+.ht-cast li:hover img { transform: rotate(-3deg) scale(1.04); }
+.ht-cast-name { display: block; font: 400 1.1rem/1.2 "Gilda Display", Georgia, serif; }
+.ht-cast-tag { display: inline-block; margin-top: .3rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #666; }
+.ht-cast-tag.is-free { color: #000; font-weight: 600; }
+.ht-cast-more { font-size: 1rem !important; color: #555; }
+@media (prefers-reduced-motion: reduce) { .ht-cast img { transition: none; } .ht-cast li:hover img { transform: none; } }
