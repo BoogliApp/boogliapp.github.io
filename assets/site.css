@@ -900,3 +900,15 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 /* 10% less body: phone re-centered on the mouth */
 .hm-worker-phone { top: 15.6% !important; }
 @media (max-width: 700px) { .hm-worker-phone { top: 15.6% !important; } }
+
+/* Home: random witch / lumberjack sets (13 Dec 2026). Witch face crop has the mouth higher, so the phone sits higher. */
+.hm-worker.is-witch { background: #2e2e30; }
+.hm-worker.is-witch .hm-worker-phone { top: 1.5% !important; }
+
+/* App page: a visible close button, so it never feels like a stuck pop-up (13 Dec 2026). */
+.app-page { position: relative; }
+.app-close { position: absolute; top: calc(var(--hh) + 12px); right: var(--pad); width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; color: #fff !important; font-size: 28px; line-height: 1; text-decoration: none; z-index: 5; }
+.app-close:hover, .app-close:focus-visible { background: #fff; color: #000 !important; }
+/* Witch set: a slightly smaller phone so her green chin and cheeks show */
+.hm-worker.is-witch .hm-worker-phone { width: 36% !important; top: 5.5% !important; }
+@media (max-width: 700px) { .hm-worker.is-witch .hm-worker-phone { width: 54% !important; top: 5.5% !important; } }
