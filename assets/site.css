@@ -720,3 +720,6 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-list { margin: 0 0 1rem; padding-left: 1.1rem; } .ht-list li { margin: 0 0 .45rem; line-height: 1.55; }
 .ht-mode.ht-with-pic img { margin-bottom: 1.2rem; }
 .ht-hero .ht-ctas .btn + .btn { margin-left: 0; }
+
+/* How-to: the app's own menu tiles next to each mode (13 Dec 2026). */
+.ht-icon { width: 44px; height: 44px; border-radius: 11px; vertical-align: middle; margin: -6px .7rem 0 0; display: inline-block; }
