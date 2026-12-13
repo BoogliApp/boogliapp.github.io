@@ -829,3 +829,6 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 #characters .ht-cast-more { margin: .6rem 0 2.2rem !important; }
 #characters .ht-two { margin-bottom: 1.2rem; }
 #characters #boogli-plus { margin-top: .4rem; }
+
+/* characters row may spread past the text column on wide screens, so the four cards are bigger */
+@media (min-width: 900px) { #characters .ht-cast { width: calc(100% + 10rem); margin-left: -5rem; gap: 1.6rem; } }
