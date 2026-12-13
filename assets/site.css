@@ -1,3 +1,10 @@
+/* Size-matched backup fonts: text keeps its shape while the web fonts load (no jump) */
+@font-face { font-family: "PT Serif Fb G"; src: local("Georgia"); size-adjust: 100.2%; ascent-override: 103.8%; descent-override: 28.9%; line-gap-override: 0%; }
+@font-face { font-family: "PT Serif Fb N"; src: local("Noto Serif"); size-adjust: 93.24%; ascent-override: 111.5%; descent-override: 31.1%; line-gap-override: 0%; }
+@font-face { font-family: "Gilda Fb G"; src: local("Georgia"); size-adjust: 100.94%; ascent-override: 88.2%; descent-override: 28.7%; line-gap-override: 0%; }
+@font-face { font-family: "Gilda Fb N"; src: local("Noto Serif"); size-adjust: 93.93%; ascent-override: 94.7%; descent-override: 30.9%; line-gap-override: 0%; }
+@font-face { font-family: "Poppins Fb A"; src: local("Arial"); size-adjust: 110.44%; ascent-override: 95.1%; descent-override: 31.7%; line-gap-override: 0%; }
+@font-face { font-family: "Poppins Fb R"; src: local("Roboto"); size-adjust: 110.27%; ascent-override: 95.2%; descent-override: 31.7%; line-gap-override: 0%; }
 /* boogli.com. White pages with black sections, Gilda Display headings, PT Serif text. */
 :root {
   --pad: 4vw; --max: 1400px; --hh: calc(4.8vw + 45px);
@@ -14,7 +21,7 @@
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: #fff; }
-body { margin: 0; background: #fff; color: #000; font: 400 16px/1.5 "PT Serif", Georgia, serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: #fff; color: #000; font: 400 16px/1.5 "PT Serif", "PT Serif Fb G", "PT Serif Fb N", Georgia, serif; -webkit-font-smoothing: antialiased; }
 img, video, iframe { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; }
@@ -23,7 +30,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .skip { position: absolute; left: -999px; top: 0; background: #fff; color: #000; padding: 10px 14px; z-index: 100; }
 .skip:focus { left: 8px; top: 8px; }
 
-h1, h2, h3, h4 { font-family: "Gilda Display", Georgia, serif; font-weight: 400; letter-spacing: -.02em; margin: 2rem 0; color: var(--head); }
+h1, h2, h3, h4 { font-family: "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; font-weight: 400; letter-spacing: -.02em; margin: 2rem 0; color: var(--head); }
 h1 { font-size: var(--h1); line-height: 1.056; }
 h2 { font-size: var(--h2); line-height: 1.1136; }
 h3 { font-size: var(--h3); line-height: 1.1424; }
@@ -38,7 +45,7 @@ p { margin: 1rem 0; }
 .social { margin-left: auto; display: flex; gap: 14px; align-items: center; }
 .social a { display: flex; }
 .top a { text-decoration: none; }
-.name { font-family: "Gilda Display", Georgia, serif; font-size: calc(.6vw + 1rem); letter-spacing: -.02em; }
+.name { font-family: "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; font-size: calc(.6vw + 1rem); letter-spacing: -.02em; }
 .links { display: flex; gap: 1.2vw; }
 .links a { padding: .1em 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; }
 .links a:hover, .links a[aria-current] { background-size: 100% 1px; }
@@ -50,7 +57,7 @@ p { margin: 1rem 0; }
 .menu { position: fixed; inset: 0; z-index: 40; background: #fff; display: flex; align-items: center; justify-content: center; }
 .menu[hidden] { display: none; }
 .menu nav { display: grid; gap: 3vmin; text-align: center; }
-.menu a { font-family: "Gilda Display", Georgia, serif; font-size: 8.5vmin; letter-spacing: -.02em; text-decoration: none; color: #000; }
+.menu a { font-family: "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; font-size: 8.5vmin; letter-spacing: -.02em; text-decoration: none; color: #000; }
 @media (max-width: 767px) {
   .links, .social { display: none; } .burger { display: block; margin-left: auto; } .name { font-size: 1.4rem; }
 }
@@ -144,7 +151,7 @@ figcaption p { margin: 0; }
 .vid.native { max-height: 90vh; margin: 0 auto; }
 .rule { border: 0; border-top: 1px solid currentColor; margin: 0; width: 100%; }
 .spacer { height: 2rem; }
-.quote { margin: 0; text-align: center; } .quote blockquote { margin: 0; font-family: "Gilda Display", Georgia, serif; font-size: var(--h3); line-height: 1.2; letter-spacing: -.02em; }
+.quote { margin: 0; text-align: center; } .quote blockquote { margin: 0; font-family: "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; font-size: var(--h3); line-height: 1.2; letter-spacing: -.02em; }
 .btn-wrap { display: flex; justify-content: center; } .btn-wrap.left { justify-content: flex-start; } .btn-wrap.right { justify-content: flex-end; }
 .btn { display: inline-block; padding: 1rem 1.3rem; border: 1px solid var(--link); color: var(--link); text-decoration: none; text-align: center; font-size: 1rem; line-height: 1.2; transition: background .15s, color .15s; }
 .btn:hover { background: var(--fg); color: var(--bg); }
@@ -182,7 +189,7 @@ figcaption p { margin: 0; }
 .pager a::before { content: ""; flex: none; width: 16px; height: 16px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
 .pager a.next::before { transform: rotate(-135deg); }
 .pager span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.pager strong { font: 400 var(--h3)/1.1 "Gilda Display", Georgia, serif; letter-spacing: -.02em; }
+.pager strong { font: 400 var(--h3)/1.1 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; letter-spacing: -.02em; }
 @media (max-width: 767px) { .pager strong { font-size: 1.2rem; } .pager a { gap: 14px; } }
 
 /* Galleries */
@@ -196,7 +203,7 @@ figcaption p { margin: 0; }
 /* Lists of cards, carousels, slideshows */
 .list { padding-left: var(--pad); padding-right: var(--pad); }
 .list.w-full.carousel, .list.banner-slideshow { padding-left: 0; padding-right: 0; }
-.list-title { text-align: center; font: 400 var(--h2)/1.1 "Gilda Display", Georgia, serif; letter-spacing: -.02em; color: var(--head); }
+.list-title { text-align: center; font: 400 var(--h2)/1.1 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; letter-spacing: -.02em; color: var(--head); }
 .list-title p { margin: 0; }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
 .cards > li { min-width: 0; }
@@ -280,12 +287,12 @@ figcaption p { margin: 0; }
 @media (max-width: 767px) { .product-cols { grid-template-columns: minmax(0, 1fr); } .shots { grid-template-columns: minmax(0, 1fr); } .shot-thumbs { grid-template-columns: repeat(5, 1fr); order: 2; } }
 .shop-card { display: flex; gap: 20px; align-items: center; border: 1px solid currentColor; padding: 16px; text-decoration: none; max-width: 520px; }
 .shop-card img { width: 110px; height: 110px; object-fit: cover; flex: none; }
-.shop-card strong { display: block; font: 400 var(--h4)/1.2 "Gilda Display", Georgia, serif; }
+.shop-card strong { display: block; font: 400 var(--h4)/1.2 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; }
 .shop-card span { font-size: var(--small); }
 
 /* Footer and newsletter */
 .foot .sec { min-height: 0; }
-.news-text { font: 400 var(--large)/1.25 "Gilda Display", Georgia, serif; margin-bottom: 1.4em; }
+.news-text { font: 400 var(--large)/1.25 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; margin-bottom: 1.4em; }
 .news-text p { margin: 0; }
 .news-form { display: flex; flex-wrap: wrap; gap: 8px; }
 .news-form input { flex: 1 1 200px; min-width: 0; padding: 1rem 1.2rem; font: inherit; color: #000; background: #fff; border: 1px solid #fff; border-radius: 0; }
@@ -318,7 +325,7 @@ figcaption p { margin: 0; }
 .scene { position: absolute; inset: 0; overflow: hidden; background: #e8e8e8;
   --u: max(100vw / 2560, 100vh / 1440); --u: max(100cqw / 2560, 100cqh / 1440); }
 .scene-word { position: absolute; left: 50%; top: 50%; white-space: nowrap; color: #fff;
-  font: 400 calc(var(--u) * 498) / 1 Poppins, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em;
+  font: 400 calc(var(--u) * 498) / 1 Poppins, "Poppins Fb A", "Poppins Fb R", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.03em;
   transform: translate(-50%, -50%) translate(calc(var(--u) * 16), calc(var(--u) * -407)) translateY(calc(var(--sy, 0px) * .46)); will-change: transform; }
 .sec-bg .scene-fig { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 778); height: auto; max-width: none; object-fit: contain;
   transform: translate(-50%, -50%) translate(calc(var(--u) * 15), calc(var(--u) * 59)) translateY(calc(var(--sy, 0px) * .12)); will-change: transform; }
@@ -386,7 +393,7 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 
 
 /* App-section text: tagline in the heading face, larger paragraph on wide screens, quiet sign-off. */
-.txt .tagline { font: 400 var(--h3)/1.15 "Gilda Display", Georgia, serif; letter-spacing: -.02em; color: var(--head); margin: .7em 0 .55em; }
+.txt .tagline { font: 400 var(--h3)/1.15 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; letter-spacing: -.02em; color: var(--head); margin: .7em 0 .55em; }
 .txt .signoff { font-size: var(--small); color: #595959; margin: 1.2em 0 0; }
 @media (max-width: 767px) { .txt .tagline + .sqsrte-large { font-size: 1rem; } }
 
@@ -411,9 +418,9 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .mk p { font-size: 1.125rem; line-height: 1.7; margin: 0 auto 1.1em; max-width: 42rem; }
 .mk h2 { margin: 5rem auto 1.5rem; max-width: 42rem; }
 .mk > .mk-card, .mk > .mk-one { max-width: 42rem; margin-left: auto; margin-right: auto; }
-.mk .mk-sub { font: 400 var(--h3)/1.2 "Gilda Display", Georgia, serif; letter-spacing: -.02em; margin: 0 auto 2.4rem; color: var(--head); text-align: center; }
+.mk .mk-sub { font: 400 var(--h3)/1.2 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; letter-spacing: -.02em; margin: 0 auto 2.4rem; color: var(--head); text-align: center; }
 .mk .mk-lead { font-size: var(--large); line-height: 1.6; }
-.mk .mk-line { font: 400 var(--h3)/1.2 "Gilda Display", Georgia, serif; letter-spacing: -.02em; margin: 2.2rem auto; color: var(--head); }
+.mk .mk-line { font: 400 var(--h3)/1.2 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; letter-spacing: -.02em; margin: 2.2rem auto; color: var(--head); }
 .mk figure { margin: 0; } .mk figure img { display: block; width: 100%; height: auto; }
 .mk figcaption { font-size: .82rem; line-height: 1.4; color: #777; padding-top: 8px; }
 .mk-grid { display: grid; gap: 28px 16px; margin: 2.4rem auto 0; max-width: 64rem; }
@@ -452,7 +459,7 @@ h2.as-h1 { font-size: var(--h1); line-height: 1.056; }
 .mk-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; max-width: 64rem; margin: 6.5rem auto 0; }
 .mk-feature h2 { margin: 0 0 1.5rem; }
 .mk-feature figure img { max-height: 34rem; object-fit: contain; }
-.mk .mk-price { font: 400 var(--h4)/1.2 "Gilda Display", Georgia, serif; color: var(--head); margin: 1.8rem 0 1rem; }
+.mk .mk-price { font: 400 var(--h4)/1.2 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; color: var(--head); margin: 1.8rem 0 1rem; }
 .mk-feature .btn { min-width: 15rem; }
 @media (min-width: 1600px) { .mk-feature { max-width: 70rem; } }
 @media (max-width: 767px) {
@@ -503,7 +510,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .cart-rows { list-style: none; margin: 24px 0; padding: 0; border-top: 1px solid rgba(0,0,0,.15); }
 .cart-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.15); }
 .cart-row img { width: 96px; height: 96px; object-fit: contain; background: #ececec; }
-.cart-row .nm { font-family: "Gilda Display", Georgia, serif; font-size: 1.25rem; text-decoration: none; color: inherit; }
+.cart-row .nm { font-family: "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; font-size: 1.25rem; text-decoration: none; color: inherit; }
 .cart-row .note { display: block; font-size: var(--small); opacity: .75; margin-top: 2px; }
 .cart-row select { font: inherit; padding: .45rem .5rem; border: 1px solid #000; background: #fff; border-radius: 0; }
 .cart-row .rm { display: block; margin-top: 6px; font-size: var(--small); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: inherit; }
@@ -572,7 +579,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .cp-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,.15); }
 .cp-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,.15); }
 .cp-list img { width: 64px; height: 64px; object-fit: contain; background: #ececec; }
-.cp-list strong { display: block; font-family: "Gilda Display", Georgia, serif; font-weight: 400; font-size: 1.1rem; }
+.cp-list strong { display: block; font-family: "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; font-weight: 400; font-size: 1.1rem; }
 .cp-list span { font-size: var(--small); opacity: .75; } .cp-list .cp-amt { opacity: 1; font-size: 1rem; }
 .cp-sum { display: grid; grid-template-columns: 1fr auto; gap: 6px 0; margin: 0; } .cp-sum dt, .cp-sum dd { margin: 0; } .cp-sum dd { text-align: right; }
 .cp-sum .total { font-weight: 700; border-top: 1px solid rgba(0,0,0,.15); padding-top: 6px; }
@@ -655,7 +662,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 @media (min-width: 640px) { .ht-steps { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1080px) { .ht-steps { grid-template-columns: repeat(4, 1fr); } }
 .ht-steps li { position: relative; text-align: center; }
-.ht-num { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--ht-ink); border-radius: 50%; font: 400 1.05rem/1 "Gilda Display", Georgia, serif; margin-bottom: .9rem; background: #fff; }
+.ht-num { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--ht-ink); border-radius: 50%; font: 400 1.05rem/1 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; margin-bottom: .9rem; background: #fff; }
 .ht-step-pic { aspect-ratio: 2 / 1; border-radius: 18px; overflow: hidden; background: #1d2a4d; margin: 0 auto 1rem; display: grid; place-items: center; }
 .ht-step-pic img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .ht-step-icon { background: #ff6b45; color: #2a1260; }
@@ -680,7 +687,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-two { display: grid; gap: 1.2rem 2.4rem; }
 @media (min-width: 720px) { .ht-two { grid-template-columns: 1fr 1fr; } }
 .ht-tip { background: var(--ht-soft); border-radius: 12px; padding: .9rem 1.1rem; font-size: 1rem !important; }
-.ht-badge { display: inline-block; vertical-align: middle; font: 500 .7rem/1 "PT Serif", Georgia, serif; text-transform: uppercase; letter-spacing: .1em; border: 1px solid var(--ht-ink); border-radius: 999px; padding: .35rem .6rem; margin-left: .4rem; position: relative; top: -.2em; }
+.ht-badge { display: inline-block; vertical-align: middle; font: 500 .7rem/1 "PT Serif", "PT Serif Fb G", "PT Serif Fb N", Georgia, serif; text-transform: uppercase; letter-spacing: .1em; border: 1px solid var(--ht-ink); border-radius: 999px; padding: .35rem .6rem; margin-left: .4rem; position: relative; top: -.2em; }
 .ht-help { background: #fff; }
 .ht details { border-top: 1px solid var(--ht-line); }
 .ht details:last-of-type { border-bottom: 1px solid var(--ht-line); }
@@ -703,7 +710,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-cast li { text-align: center; }
 .ht-cast img { width: 100%; height: auto; display: block; margin-bottom: .55rem; transition: transform .25s ease; }
 .ht-cast li:hover img { transform: rotate(-3deg) scale(1.04); }
-.ht-cast-name { display: block; font: 400 1.1rem/1.2 "Gilda Display", Georgia, serif; }
+.ht-cast-name { display: block; font: 400 1.1rem/1.2 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; }
 .ht-cast-tag { display: inline-block; margin-top: .3rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #666; }
 .ht-cast-tag.is-free { color: #000; font-weight: 600; }
 .ht-cast-more { font-size: 1rem !important; color: #555; }
@@ -715,7 +722,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-intro { color: #333; margin-bottom: 2.2rem !important; }
 .ht-mode { background: #fff; border-radius: 20px; padding: 1.6rem 1.6rem .6rem; margin: 0 0 1.4rem; scroll-margin-top: 90px; }
 .ht-mode h3 { font-size: var(--h3); margin: 0 0 .9rem; }
-.ht-sub { display: block; font: italic 400 1.05rem/1.4 "PT Serif", Georgia, serif; color: #555; margin-top: .3rem; letter-spacing: 0; }
+.ht-sub { display: block; font: italic 400 1.05rem/1.4 "PT Serif", "PT Serif Fb G", "PT Serif Fb N", Georgia, serif; color: #555; margin-top: .3rem; letter-spacing: 0; }
 .ht-plat { font-size: .78rem !important; text-transform: uppercase; letter-spacing: .12em; color: #666; margin: 0 0 .35rem !important; }
 .ht-list { margin: 0 0 1rem; padding-left: 1.1rem; } .ht-list li { margin: 0 0 .45rem; line-height: 1.55; }
 .ht-mode.ht-with-pic img { margin-bottom: 1.2rem; }
@@ -810,7 +817,7 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 .st-card:hover .st-pic img { transform: scale(1.03); }
 .st-body { padding: 1.3rem 1.6rem 1.6rem; }
 .st-body h2 { font-size: var(--h4); margin: 0 0 .4rem; }
-.st-price { font: 400 1.25rem/1.3 "Gilda Display", Georgia, serif; margin: 0 0 .5rem !important; }
+.st-price { font: 400 1.25rem/1.3 "Gilda Display", "Gilda Fb G", "Gilda Fb N", Georgia, serif; margin: 0 0 .5rem !important; }
 .st-note { font-size: 1rem !important; color: #444; }
 .st-card .ht-link { text-decoration: underline; text-underline-offset: .2em; }
 .st-trust { padding: 1.8rem 0 0; }
@@ -937,3 +944,9 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 
 /* Santa set's phone now plays Melvin's Fondue, framed like the others (Santa clip parked 13 Dec 2026) */
 @media (min-width: 701px) { .hm-worker.is-santa .hm-worker-phone { top: 10% !important; } }
+
+/* Accessibility pass 13 Dec 2026: contrast, readable small text, larger cart tap area */
+.shot-note { color: #6b6b6b; }
+.ht-badge { font-size: .75rem; }
+.ht-cast-tag { font-size: .75rem !important; }
+.cart-link { min-height: 44px; }
