@@ -625,3 +625,74 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 
 /* Footer links on one line on wider screens (12 Dec 2026); phones still wrap, as they must. */
 @media (min-width: 900px) { .foot p:has(a[href$="privacy/"]) { white-space: nowrap; } }
+
+/* ===== How to use Boogli page, v2 (13 Dec 2026). Scoped to .ht; old .how-to rules no longer used. ===== */
+.ht { --ht-ink: #111; --ht-soft: #f6f4ef; --ht-line: #e4e0d8; }
+.ht-wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.ht-col { max-width: 46rem; }
+.ht p { font-size: 1.125rem; line-height: 1.7; margin: 0 0 1em; }
+.ht h2 { margin: 0 0 .7rem; }
+.ht h3 { font-size: var(--h4); margin: 0 0 .4rem; }
+.ht a { color: inherit; text-underline-offset: .2em; }
+.ht .btn { text-decoration: none; }
+.ht-ctas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-top: 1.6rem !important; }
+.ht-link { font-size: 1rem; }
+
+/* hero */
+.ht-hero { padding: calc(var(--hh) + 3vw) 0 4vw; }
+.ht-hero-in { display: grid; grid-template-columns: 1fr; gap: 2.4rem; align-items: center; }
+.ht-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; color: #666; margin: 0 0 1rem !important; }
+.ht-hero h1 { margin: 0 0 1.4rem; font-size: min(var(--h1), 4rem); text-wrap: balance; }
+.ht-lead { font-size: var(--large) !important; line-height: 1.55 !important; }
+.ht-hero-art { width: 100%; height: auto; display: block; }
+@media (min-width: 900px) { .ht-hero-in { grid-template-columns: 5fr 6fr; gap: 4vw; } }
+
+/* quick start */
+.ht-sec { padding: 4.5vw 0; }
+.ht-quick { background: var(--ht-soft); }
+.ht-quick h2 { text-align: center; margin-bottom: 2.4rem; }
+.ht-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.2rem 1.6rem; grid-template-columns: 1fr; counter-reset: s; }
+@media (min-width: 640px) { .ht-steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1080px) { .ht-steps { grid-template-columns: repeat(4, 1fr); } }
+.ht-steps li { position: relative; text-align: center; }
+.ht-num { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--ht-ink); border-radius: 50%; font: 400 1.05rem/1 "Gilda Display", Georgia, serif; margin-bottom: .9rem; background: #fff; }
+.ht-step-pic { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: #1d2a4d; margin: 0 auto 1rem; display: grid; place-items: center; }
+.ht-step-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ht-step-icon { background: #ff6b45; color: #2a1260; }
+.ht-step-icon svg { width: 34%; height: auto; }
+.ht-steps p { font-size: 1rem !important; margin: 0 !important; color: #333; }
+
+/* jump links */
+.ht-toc { padding: 2.6rem 0 1.4rem; border-bottom: 1px solid var(--ht-line); }
+.ht-toc .ht-wrap { display: grid; gap: 1.4rem; }
+@media (min-width: 900px) { .ht-toc .ht-wrap { grid-template-columns: 1fr 1fr; gap: 3vw; } }
+.ht-toc-title { font-size: .78rem !important; text-transform: uppercase; letter-spacing: .14em; color: #666; margin: 0 0 .7rem !important; }
+.ht-toc a { display: inline-block; margin: 0 .5rem .6rem 0; padding: .5rem .95rem; border: 1px solid var(--ht-line); border-radius: 999px; font-size: .95rem; text-decoration: none; line-height: 1.2; }
+.ht-toc a:hover, .ht-toc a:focus-visible { border-color: var(--ht-ink); }
+
+/* content */
+.ht-col { margin: 0 auto; }
+.ht-part { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem !important; color: #666; margin: 0 0 2rem !important; }
+.ht-item { padding: 0 0 2.8rem; margin: 0 0 2.8rem; border-bottom: 1px solid var(--ht-line); scroll-margin-top: 90px; }
+.ht-item:last-of-type { border-bottom: 0; }
+.ht-with-pic img { width: 100%; height: auto; border-radius: 16px; display: block; margin-top: 1rem; }
+.ht-with-pic img.ht-pic-tall { max-width: 300px; }
+.ht-two { display: grid; gap: 1.2rem 2.4rem; }
+@media (min-width: 720px) { .ht-two { grid-template-columns: 1fr 1fr; } }
+.ht-tip { background: var(--ht-soft); border-radius: 12px; padding: .9rem 1.1rem; font-size: 1rem !important; }
+.ht-badge { display: inline-block; vertical-align: middle; font: 500 .7rem/1 "PT Serif", Georgia, serif; text-transform: uppercase; letter-spacing: .1em; border: 1px solid var(--ht-ink); border-radius: 999px; padding: .35rem .6rem; margin-left: .4rem; position: relative; top: -.2em; }
+.ht-help { background: #fff; }
+.ht details { border-top: 1px solid var(--ht-line); }
+.ht details:last-of-type { border-bottom: 1px solid var(--ht-line); }
+.ht summary { cursor: pointer; list-style: none; padding: 1rem 2rem 1rem 0; font-size: 1.1rem; position: relative; }
+.ht summary::-webkit-details-marker { display: none; }
+.ht summary::after { content: "+"; position: absolute; right: .2rem; top: .85rem; font-size: 1.4rem; line-height: 1; transition: transform .2s; }
+.ht details[open] summary::after { transform: rotate(45deg); }
+.ht summary:focus-visible { outline: 2px solid var(--ht-ink); outline-offset: 4px; }
+.ht details p { margin: 0 0 1.1rem !important; color: #333; }
+.ht-support { background: #000; color: #fff; border-radius: 22px; padding: 2.2rem 2rem; margin: 1rem 0 0; }
+.ht-support h2 { color: #fff; font-size: var(--h3); }
+.ht-support p { margin: 0 !important; color: #e8e8e8; }
+.ht-end { text-align: center; padding-bottom: 7vw; }
+.ht-end .ht-ctas { justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .ht summary::after { transition: none; } }
