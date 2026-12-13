@@ -708,3 +708,15 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .ht-cast-tag.is-free { color: #000; font-weight: 600; }
 .ht-cast-more { font-size: 1rem !important; color: #555; }
 @media (prefers-reduced-motion: reduce) { .ht-cast img { transition: none; } .ht-cast li:hover img { transform: none; } }
+
+/* How-to v3 additions (13 Dec 2026): mode blocks inside the three-ways section. */
+.ht-quick .ht-col { max-width: 52rem; }
+.ht-quick h2 { text-align: left; margin-bottom: .6rem; }
+.ht-intro { color: #333; margin-bottom: 2.2rem !important; }
+.ht-mode { background: #fff; border-radius: 20px; padding: 1.6rem 1.6rem .6rem; margin: 0 0 1.4rem; scroll-margin-top: 90px; }
+.ht-mode h3 { font-size: var(--h3); margin: 0 0 .9rem; }
+.ht-sub { display: block; font: italic 400 1.05rem/1.4 "PT Serif", Georgia, serif; color: #555; margin-top: .3rem; letter-spacing: 0; }
+.ht-plat { font-size: .78rem !important; text-transform: uppercase; letter-spacing: .12em; color: #666; margin: 0 0 .35rem !important; }
+.ht-list { margin: 0 0 1rem; padding-left: 1.1rem; } .ht-list li { margin: 0 0 .45rem; line-height: 1.55; }
+.ht-mode.ht-with-pic img { margin-bottom: 1.2rem; }
+.ht-hero .ht-ctas .btn + .btn { margin-left: 0; }
