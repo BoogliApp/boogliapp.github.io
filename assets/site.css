@@ -821,3 +821,11 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 .st-sing .st-cast { grid-template-columns: repeat(2, 140px) !important; justify-content: center; }
 .st-sing .ht-ctas { justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .st-pic img { transition: none; } .st-card:hover .st-pic img { transform: none; } }
+
+/* How-to characters: four, larger, more room (13 Dec 2026). */
+#characters .ht-cast { grid-template-columns: repeat(2, 1fr) !important; gap: 1.6rem 1.2rem; margin: 2rem 0 .4rem; }
+@media (min-width: 560px) { #characters .ht-cast { grid-template-columns: repeat(4, 1fr) !important; } }
+#characters .ht-cast-name { font-size: 1.25rem; margin-top: .2rem; }
+#characters .ht-cast-more { margin: .6rem 0 2.2rem !important; }
+#characters .ht-two { margin-bottom: 1.2rem; }
+#characters #boogli-plus { margin-top: .4rem; }
