@@ -952,3 +952,6 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 .cart-link { min-height: 44px; }
 
 .ht-link { display: inline-block; padding: .35rem 0; }
+
+/* Store page: the How characters work link sits under the app button (13 Dec 2026) */
+.st-sing .ht-ctas { flex-direction: column; gap: 12px; }
