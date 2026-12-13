@@ -844,3 +844,11 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 .lg-short .ht-list li { font-size: 1.05rem; }
 .lg-small { font-size: .95rem !important; color: #555; margin: 0 !important; }
 .lg .ht-item h2 { font-size: var(--h4); }
+
+/* Home: "Hear it for real" block with Melvin singing Fondue (13 Dec 2026). */
+.hm-real { background: #f6f4ef; padding: 6vw 0; }
+.hm-real-in { display: grid; gap: 2.4rem; align-items: center; max-width: 72rem; }
+@media (min-width: 900px) { .hm-real-in { grid-template-columns: 5fr 7fr; gap: 4vw; } }
+.hm-real h2 { font-size: var(--h2); margin: 0 0 .8rem; }
+.hm-real-video video { width: 100%; height: auto; display: block; border-radius: 22px; background: #f2bf93; box-shadow: 0 18px 50px rgba(0,0,0,.12); }
+.hm-credit { font-size: .85rem !important; color: #5c5c5c; margin-top: 1.4rem !important; }
