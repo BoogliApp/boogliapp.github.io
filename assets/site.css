@@ -950,3 +950,5 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 .ht-badge { font-size: .75rem; }
 .ht-cast-tag { font-size: .75rem !important; }
 .cart-link { min-height: 44px; }
+
+.ht-link { display: inline-block; padding: .35rem 0; }
