@@ -723,3 +723,6 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 
 /* How-to: the app's own menu tiles next to each mode (13 Dec 2026). */
 .ht-icon { width: 44px; height: 44px; border-radius: 11px; vertical-align: middle; margin: -6px .7rem 0 0; display: inline-block; }
+
+/* fix: menu icons must not take the picture width inside .ht-with-pic */
+.ht .ht-with-pic img.ht-icon, .ht img.ht-icon { width: 44px !important; height: 44px !important; margin: -6px .7rem 0 0 !important; display: inline-block !important; border-radius: 11px; }
