@@ -921,9 +921,9 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 .hm-worker.is-witch .hm-worker-phone { width: 46% !important; top: 10% !important; }
 /* Phones: no faces. Just the phone with Melvin, on a plain dark band (13 Dec 2026). */
 @media (max-width: 700px) {
-  .hm-worker, .hm-worker.is-witch { background: #141416 !important; padding: 2.4rem 0 3.6rem; }
+  .hm-worker, .hm-worker.is-witch, .hm-worker.is-santa { background: #141416 !important; padding: 2.4rem 0 3.6rem; }
   .hm-worker picture { display: none !important; }
-  .hm-worker-phone, .hm-worker.is-witch .hm-worker-phone { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: 88% !important; margin: 0 auto; }
+  .hm-worker-phone, .hm-worker.is-witch .hm-worker-phone, .hm-worker.is-santa .hm-worker-phone { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: 88% !important; margin: 0 auto; }
   .hm-worker-tag { left: 50%; right: auto !important; bottom: 1rem !important; transform: translateX(-50%); white-space: nowrap; }
 }
 
