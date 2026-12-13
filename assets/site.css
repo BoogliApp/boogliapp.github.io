@@ -912,3 +912,7 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 /* Witch set: a slightly smaller phone so her green chin and cheeks show */
 .hm-worker.is-witch .hm-worker-phone { width: 36% !important; top: 5.5% !important; }
 @media (max-width: 700px) { .hm-worker.is-witch .hm-worker-phone { width: 54% !important; top: 5.5% !important; } }
+
+/* witch v2 (more face): mouth mid-frame */
+.hm-worker.is-witch .hm-worker-phone { width: 36% !important; top: 33.4% !important; }
+@media (max-width: 700px) { .hm-worker.is-witch .hm-worker-phone { width: 54% !important; top: 33.4% !important; } }
