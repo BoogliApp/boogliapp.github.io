@@ -896,3 +896,7 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 /* song credit as an overlay pill */
 .hm-worker-tag { right: 1.6vw !important; bottom: 1.4vw !important; padding: .45rem .85rem; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff !important; font-size: .82rem !important; text-shadow: none !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .hm-worker-tag span { margin-right: .3rem; }
+
+/* 10% less body: phone re-centered on the mouth */
+.hm-worker-phone { top: 15.6% !important; }
+@media (max-width: 700px) { .hm-worker-phone { top: 15.6% !important; } }
