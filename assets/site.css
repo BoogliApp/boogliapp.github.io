@@ -770,3 +770,21 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 /* Making-of: early videos one per row (13 Dec 2026) */
 .mk-grid.mk-vids-one { display: grid; grid-template-columns: 1fr !important; gap: 1.6rem; }
 .mk-grid.mk-vids-one figure { grid-column: auto !important; }
+
+/* From the Workshop landing page in the how-to style (13 Dec 2026). */
+.wk-hero { text-align: center; padding-bottom: 3vw; }
+.wk-hero .ht-col { max-width: 44rem; }
+.wk-hero h1 { margin-bottom: 1rem; }
+.wk-list .ht-wrap { display: grid; gap: 1.8rem; grid-template-columns: 1fr; max-width: 70rem; }
+@media (min-width: 860px) { .wk-list .ht-wrap { grid-template-columns: 1fr 1fr; } }
+.wk-card { background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+.wk-pic { display: grid; place-items: center; aspect-ratio: 16 / 10; background: #fff; padding: 1.4rem 1.6rem 0; }
+.wk-pic img, .wk-pic svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.wk-body { padding: 1.2rem 1.8rem 1.8rem; }
+.wk-body h2 { font-size: var(--h3); margin: 0 0 .7rem; }
+.wk-body h2 a { text-decoration: none; }
+.wk-body h2 a:hover { text-decoration: underline; }
+.wk-body p { font-size: 1.05rem !important; }
+.wk-card:hover .wk-pic img, .wk-card:hover .wk-pic svg { transform: scale(1.02); }
+.wk-pic img, .wk-pic svg { transition: transform .3s ease; }
+@media (prefers-reduced-motion: reduce) { .wk-pic img, .wk-pic svg { transition: none; } .wk-card:hover .wk-pic img, .wk-card:hover .wk-pic svg { transform: none; } }
