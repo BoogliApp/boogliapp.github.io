@@ -698,7 +698,8 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .ht summary::after { transition: none; } }
 
 /* How-to cast row: the app's own character drawings (13 Dec 2026). */
-.ht-cast { list-style: none; padding: 0; margin: 1.6rem 0 .6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 1.2rem .9rem; }
+.ht-cast { list-style: none; padding: 0; margin: 1.6rem 0 .6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem .8rem; }
+@media (min-width: 560px) { .ht-cast { grid-template-columns: repeat(5, 1fr); } }
 .ht-cast li { text-align: center; }
 .ht-cast img { width: 100%; height: auto; display: block; margin-bottom: .55rem; transition: transform .25s ease; }
 .ht-cast li:hover img { transform: rotate(-3deg) scale(1.04); }
