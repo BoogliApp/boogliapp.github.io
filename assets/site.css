@@ -792,3 +792,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 /* workshop cards: both pictures fill the same frame, so titles line up */
 .wk-pic { position: relative; display: block !important; }
 .wk-pic > img, .wk-pic > svg { position: absolute; top: 1.4rem; left: 1.6rem; width: calc(100% - 3.2rem) !important; height: calc(100% - 1.4rem) !important; object-fit: contain; }
+
+/* Accessibility pass (13 Dec 2026): small grey text dark enough for 4.5:1 contrast on white and sand. */
+figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-cast-tag { color: #616161 !important; }
+.ht-eyebrow, .ht-toc-title, .ht-part, .ht-plat { color: #5c5c5c !important; }
