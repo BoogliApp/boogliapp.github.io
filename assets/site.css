@@ -788,3 +788,7 @@ body:has(.mk-feature.scene) { overflow-x: clip; }
 .wk-card:hover .wk-pic img, .wk-card:hover .wk-pic svg { transform: scale(1.02); }
 .wk-pic img, .wk-pic svg { transition: transform .3s ease; }
 @media (prefers-reduced-motion: reduce) { .wk-pic img, .wk-pic svg { transition: none; } .wk-card:hover .wk-pic img, .wk-card:hover .wk-pic svg { transform: none; } }
+
+/* workshop cards: both pictures fill the same frame, so titles line up */
+.wk-pic { position: relative; display: block !important; }
+.wk-pic > img, .wk-pic > svg { position: absolute; top: 1.4rem; left: 1.6rem; width: calc(100% - 3.2rem) !important; height: calc(100% - 1.4rem) !important; object-fit: contain; }
