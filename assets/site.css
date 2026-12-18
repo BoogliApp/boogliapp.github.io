@@ -981,4 +981,4 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 }
 
 /* App hero: trim the white backdrop baked into the video so only the phone shows */
-.sec.hm-app .vid.native video { clip-path: inset(12.9% 5.9% 13% 5.9% round 8.4% / 15%); }
+.sec.hm-app .vid.native video { object-fit: fill; clip-path: inset(13.1% 6.25% 13.1% 6.25% round 8.1% / 14.4%); }
