@@ -955,3 +955,27 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
 
 /* Store page: the How characters work link sits under the app button (13 Dec 2026) */
 .st-sing .ht-ctas { flex-direction: column; gap: 12px; }
+
+/* Dark mode: follows the visitor's device setting. Plain sections go dark; picture sections and photos keep their own backgrounds. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg: #0d0d0d; --fg: #ededed; --head: #fff; --link: #fff; }
+  html, body, .skip, .menu { background: #0d0d0d; color: #ededed; }
+  .top, .menu a, .menu-social { color: #ededed; }
+  .ht-eyebrow, .ht-toc-title, .ht-part, .ht-plat, .ht-cast-more { color: #a6a6a6 !important; }
+  .t-white { --bg: #0d0d0d; --fg: #ededed; --head: #fff; --link: #fff; }
+  .t-light { --bg: #161616; --fg: #ededed; --head: #fff; --link: #fff; }
+  .t-bright { --bg: #222; --fg: #ededed; --head: #fff; --link: #fff; }
+  /* Light islands: blocks and cards whose photos are shot on white or cream keep their light look and dark text. */
+  html body :is(.sec.hm-crafted, .hm-real, .hm-worker-credit, .st-card, .wk-card, .mk-cards .mk-ch, .mk-cards .mk-line, .mk-v2 .mk-line, .ht-quick, .ht-tip, .ht-mode, .ht-help, .cart-panel .cp-box, .cart-split) {
+    --bg: #fff; --fg: #000; --head: #000; --link: #000; color: #000; color-scheme: light; }
+  html body :is(.hm-crafted, .hm-real, .st-card, .wk-card, .mk-cards .mk-ch, .ht-quick, .ht-mode, .ht-help) :is(.ht-eyebrow, .ht-toc-title, .ht-part, .ht-plat) { color: #5c5c5c !important; }
+  html body .sec.hm-crafted { --bg: #f6f4ef; }
+  html body .hm-worker-credit { color: #5c5c5c; }
+  .t-white .cards > li.card { background: #1a1a1a; }
+  /* Photos shot on white sit on a white card so they look framed, not broken. */
+  .work-grid .thumb, .shop-grid .thumb, .shot-main, .post-img { background: #fff; border-radius: 12px; }
+  .btn.buy { background: #fff; color: #000; border-color: #fff; }
+  .btn.buy:hover { background: #d9d9d9; color: #000; }
+  .ship-row input { background: #161616; color: #fff; border-color: #666; }
+  .ship-row .btn:hover { background: #fff; color: #000; }
+}
