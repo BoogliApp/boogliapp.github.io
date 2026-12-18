@@ -979,3 +979,6 @@ figcaption, .mk figcaption, .ht-shots figcaption, .mk-hero-fig figcaption, .ht-c
   .ship-row input { background: #161616; color: #fff; border-color: #666; }
   .ship-row .btn:hover { background: #fff; color: #000; }
 }
+
+/* App hero: trim the white backdrop baked into the video so only the phone shows */
+.sec.hm-app .vid.native video { clip-path: inset(12.9% 5.9% 13% 5.9% round 8.4% / 15%); }
